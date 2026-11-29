@@ -3,24 +3,27 @@ var navbar = document.getElementById("navbar");
 var footerYear = document.getElementById("footerYear");
 var body = document.getElementById("body");
 var themeButton = document.getElementById("btnColor");
-var themeIcon = document.getElementById("themeIcon");
 var socialButton = document.getElementById("btnExpand");
 var socialLinks = document.getElementById("socialLinks");
 var menu = document.getElementById("navbarNavDropdown");
+var heroCarousel = document.getElementById("heroCarousel");
+var backToTop = document.getElementById("backToTop");
 var navLinks = document.querySelectorAll(".navbar-nav .nav-link");
 var navSections = [];
 var lockTime = 0;
 var savedMode = localStorage.getItem("colorMode");
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Functions
 function setColorMode(mode) {
     body.setAttribute("data-bs-theme", mode);
 
+    // The switch is on when dark mode is on
     if (mode === "dark") {
-        themeIcon.className = "bi bi-sun-fill";
+        themeButton.setAttribute("aria-checked", "true");
         themeButton.title = "Switch to light mode";
     } else {
-        themeIcon.className = "bi bi-moon-stars-fill";
+        themeButton.setAttribute("aria-checked", "false");
         themeButton.title = "Switch to dark mode";
     }
 
@@ -29,6 +32,7 @@ function setColorMode(mode) {
 
 function checkScroll() {
     navbar.classList.toggle("scrolled", window.scrollY > 40);
+    backToTop.classList.toggle("visible", window.scrollY > 600);
 }
 
 function toggleSocial() {
@@ -94,6 +98,12 @@ if (savedMode) {
     setColorMode("dark");
 }
 
+// The hero slides only turn by themselves when the visitor has not asked for less motion
+new bootstrap.Carousel(heroCarousel, {
+    ride: reducedMotion ? false : "carousel",
+    interval: reducedMotion ? false : 5000
+});
+
 // Events
 themeButton.addEventListener("click", function() {
     if (body.getAttribute("data-bs-theme") === "light") {
@@ -104,6 +114,10 @@ themeButton.addEventListener("click", function() {
 });
 
 socialButton.addEventListener("click", toggleSocial);
+
+backToTop.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+});
 
 menu.addEventListener("show.bs.collapse", function() {
     navbar.classList.add("open");

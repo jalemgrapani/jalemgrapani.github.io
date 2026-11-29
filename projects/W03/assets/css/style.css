@@ -64,13 +64,32 @@ h4,
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible {
     outline: 3px solid var(--calamansi);
     outline-offset: 2px;
 }
 
 .btn:focus-visible {
     box-shadow: none;
+}
+
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    z-index: 6;
+    padding: 0.6rem 1.1rem;
+    background: var(--calamansi);
+    border-radius: 0.5rem;
+    color: var(--leaf-deep);
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
 }
 
 /* Layout */
@@ -82,6 +101,16 @@ button:focus-visible {
 
 .section-text {
     max-width: 40rem;
+}
+
+.eyebrow {
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
 /* Navigation */
@@ -176,20 +205,57 @@ button:focus-visible {
     transform: translateY(-8px) rotate(-45deg);
 }
 
-.theme-btn,
 .footer-icon {
     width: 2.5rem;
     height: 2.5rem;
 }
 
-.theme-btn {
-    border-color: var(--nav-ink);
+/* Light and dark mode switch: a sun and a moon, with a sliding thumb */
+.theme-switch {
+    position: relative;
+    display: inline-flex;
+    padding: 0.2rem;
+    background: transparent;
+    border: 1.5px solid var(--nav-ink);
+    border-radius: 2rem;
     color: var(--nav-ink);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
 }
 
-.theme-btn:hover {
-    background: var(--calamansi);
+.theme-switch:hover {
     border-color: var(--calamansi);
+}
+
+.theme-switch i {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1rem;
+    transition: color 0.2s ease;
+}
+
+.theme-thumb {
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    background: var(--calamansi);
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+}
+
+.theme-switch[aria-checked="true"] .theme-thumb {
+    transform: translateX(2.2rem);
+}
+
+/* The icon on top of the thumb turns dark so it stays readable */
+.theme-switch[aria-checked="false"] .bi-sun-fill,
+.theme-switch[aria-checked="true"] .bi-moon-stars-fill {
     color: var(--leaf-deep);
 }
 
@@ -233,8 +299,31 @@ button:focus-visible {
 
 /* About */
 
+.fact {
+    height: 100%;
+    padding-top: 1.5rem;
+    border-top: 3px solid var(--accent);
+}
+
+.fact-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1rem;
+    background: var(--line);
+    border-radius: 0.8rem;
+    color: var(--accent);
+    font-size: 1.25rem;
+}
+
 .fact-title {
     color: var(--accent);
+}
+
+.fact-try {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
 }
 
 /* Gallery */
@@ -244,46 +333,133 @@ button:focus-visible {
     border-block: 1px solid var(--line);
 }
 
-.filters {
-    width: fit-content;
+.toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2.5rem auto 2rem;
+}
+
+.search-label {
+    align-self: center;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 30rem;
+    min-height: 3.25rem;
+    padding: 0 1.1rem;
     background: var(--tile-bg);
     border: 1.5px solid var(--line);
+    border-radius: 0.8rem;
+    color: var(--muted);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.search-box:hover {
+    border-color: var(--accent);
+}
+
+.search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px hsla(45, 88%, 57%, 0.35);
+    color: var(--accent);
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    height: 3.25rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--page-ink);
+    font-size: 1.05rem;
+}
+
+.search-input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.search-input:focus-visible {
+    outline: 0;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
 }
 
 .filter-tab {
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
-    align-items: baseline;
+    align-items: center;
     gap: 0.5rem;
-    padding: 0.6rem 1.15rem;
-    background: transparent;
-    border: 0;
-    border-radius: 0.7rem;
-    color: var(--muted);
+    min-height: 2.75rem;
+    padding: 0.35rem 0.6rem 0.35rem 1.1rem;
+    background: var(--tile-bg);
+    border: 1.5px solid var(--line);
+    border-radius: 2rem;
+    color: var(--page-ink);
     font-weight: 500;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .filter-tab:hover {
-    background: var(--line);
-    color: var(--page-ink);
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .filter-tab[aria-pressed="true"] {
     background: var(--accent);
+    border-color: var(--accent);
     color: var(--on-accent);
 }
 
 .filter-name {
     font-family: var(--font-heading);
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     line-height: 1.3;
 }
 
 .count {
-    font-size: 0.85rem;
+    min-width: 1.8rem;
+    padding: 0.05rem 0.5rem;
+    background: var(--line);
+    border-radius: 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.filter-tab[aria-pressed="true"] .count {
+    background: transparent;
+    border: 1px solid currentColor;
+    color: inherit;
+}
+
+/* Sits above the cards, lined up with their left edge */
+.status {
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+    font-size: 1rem;
     font-weight: 500;
-    opacity: 0.7;
+    text-align: left;
 }
 
 .dish-grid {
@@ -303,6 +479,7 @@ button:focus-visible {
 }
 
 .dish-photo {
+    position: relative;
     display: block;
     overflow: hidden;
     aspect-ratio: 4 / 3;
@@ -323,6 +500,28 @@ button:focus-visible {
     transform: scale(1.06);
 }
 
+/* Shows that the photo can be opened */
+.dish-zoom {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: hsla(150, 35%, 7%, 0.75);
+    border-radius: 50%;
+    color: var(--white);
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dish:hover .dish-zoom,
+.dish:focus-visible .dish-zoom {
+    background: var(--calamansi);
+    color: var(--leaf-deep);
+}
+
 .dish-name {
     display: block;
     margin-top: 0.85rem;
@@ -334,6 +533,18 @@ button:focus-visible {
     display: block;
     color: var(--muted);
     font-size: 0.95rem;
+}
+
+.empty-state {
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.empty-title {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
 }
 
 /* Modal */
@@ -351,9 +562,65 @@ button:focus-visible {
     color: var(--page-ink);
 }
 
+.modal-header,
+.modal-footer {
+    border-color: var(--line);
+}
+
+.modal-title {
+    color: var(--accent);
+}
+
 .modal-img {
-    max-height: calc(100vh - 9rem);
+    min-height: 12rem;
+    max-height: calc(100vh - 20rem);
     background: var(--night);
+}
+
+.modal-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.dish-badge {
+    padding: 0.15rem 0.85rem;
+    background: var(--accent);
+    border-radius: 2rem;
+    color: var(--on-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.modal-footer {
+    justify-content: space-between;
+}
+
+.dish-count {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.btn-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 1.1rem;
+    background: transparent;
+    border: 1.5px solid var(--line);
+    border-radius: 2rem;
+    color: var(--page-ink);
+    font-weight: 600;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-step:hover {
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 /* Action */
@@ -416,6 +683,41 @@ button:focus-visible {
     color: var(--leaf-deep);
 }
 
+/* Back to top */
+
+.back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: var(--calamansi);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px var(--shadow);
+    color: var(--leaf-deep);
+    font-size: 1.2rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.5rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    visibility: hidden;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: var(--calamansi-light);
+}
+
 /* Responsive */
 
 @media (max-width: 991.98px) {
@@ -454,6 +756,20 @@ button:focus-visible {
         padding: 4rem 0;
     }
 
+    /* Categories become one swipeable row */
+    .filters {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        width: 100%;
+        padding-bottom: 0.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+    }
+
+    .filter-tab {
+        scroll-snap-align: start;
+    }
+
     .dish-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem 1rem;
@@ -461,6 +777,14 @@ button:focus-visible {
 
     .dish-name {
         font-size: 1.05rem;
+    }
+
+    .modal-img {
+        max-height: calc(100vh - 24rem);
+    }
+
+    .btn-step {
+        padding: 0.3rem 0.8rem;
     }
 }
 
@@ -474,8 +798,16 @@ button:focus-visible {
     .navbar-toggler-icon::before,
     .navbar-toggler-icon::after,
     .navbar-nav .nav-link,
-    .dish-photo img,
+    .skip-link,
+    .search-box,
     .filter-tab,
+    .dish-photo img,
+    .dish-zoom,
+    .btn-step,
+    .theme-switch,
+    .theme-switch i,
+    .theme-thumb,
+    .back-to-top,
     .footer-icon {
         transition: none;
     }
