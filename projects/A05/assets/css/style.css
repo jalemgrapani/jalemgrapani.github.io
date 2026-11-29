@@ -41,13 +41,16 @@ h3,
 }
 
 .navbar-brand,
-.hero-title,
 .section-title,
 .stat-number,
 .category-number,
 .spot-title,
 .spot-modal-title {
     font-family: var(--font-display);
+}
+
+.hero-title {
+    font-family: var(--bs-body-font-family);
 }
 
 a:focus-visible,
@@ -185,6 +188,7 @@ button:focus-visible {
     min-height: 100vh;
     padding: 140px 0 72px;
     background:
+        linear-gradient(90deg, hsla(192, 55%, 7%, 0.7) 0%, hsla(192, 55%, 7%, 0.35) 55%, hsla(192, 55%, 7%, 0) 100%),
         linear-gradient(180deg, hsla(192, 55%, 9%, 0.55) 0%, hsla(192, 55%, 9%, 0.15) 38%, hsla(192, 55%, 9%, 0.9) 100%),
         url("../img/PALAWAN.jpg") center / cover;
 }
@@ -200,14 +204,18 @@ button:focus-visible {
 
 .hero-title {
     max-width: 13em;
-    font-size: clamp(2.4rem, 7vw, 5rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+    color: var(--white);
+    font-size: clamp(2.3rem, 6.5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 4px hsla(192, 55%, 5%, 0.6), 0 6px 28px hsla(192, 55%, 5%, 0.75);
 }
 
 .hero-text {
     max-width: 36rem;
     font-size: clamp(1rem, 2.5vw, 1.2rem);
+    text-shadow: 0 1px 12px hsla(192, 55%, 5%, 0.8);
 }
 
 /* Stats */
@@ -448,13 +456,17 @@ button:focus-visible {
 
 /* Modal */
 
+#spotModal .modal-dialog {
+    --bs-modal-width: 640px;
+}
+
 .spot-modal {
     position: relative;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     background: var(--white);
-    border-radius: 28px;
+    border-radius: 24px;
 }
 
 .spot-close {
@@ -476,23 +488,25 @@ button:focus-visible {
 .spot-modal-media {
     position: relative;
     flex-shrink: 0;
-    height: 240px;
-    background: linear-gradient(135deg, var(--lagoon), var(--ink));
+    min-height: 160px;
+    padding: 16px 16px 0;
+    background: var(--mist);
 }
 
 .spot-modal-img {
-    position: absolute;
-    top: 0;
-    left: 0;
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-height: 46vh;
+    object-fit: contain;
+    background: var(--ink);
+    border-radius: 16px;
 }
 
 .spot-modal-badge {
     position: absolute;
-    bottom: 16px;
-    left: 16px;
+    bottom: 12px;
+    left: 28px;
     padding: 4px 14px;
     background: var(--sun);
     border-radius: 50px;
@@ -503,7 +517,7 @@ button:focus-visible {
 
 .spot-modal-body {
     flex: 1;
-    padding: 28px 24px 24px;
+    padding: 20px 22px 20px;
 }
 
 .spot-modal-category {
@@ -517,7 +531,7 @@ button:focus-visible {
 
 .spot-modal-title {
     margin-bottom: 8px;
-    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    font-size: clamp(1.4rem, 4vw, 1.7rem);
     line-height: 1.15;
 }
 
@@ -533,15 +547,15 @@ button:focus-visible {
 }
 
 .spot-modal-text {
-    margin-bottom: 20px;
-    font-size: 1.05rem;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
 }
 
 .spot-tip {
     display: flex;
     gap: 14px;
-    margin-bottom: 24px;
-    padding: 16px 18px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
     background: var(--mist);
     border-left: 4px solid var(--sun);
     border-radius: 12px;
@@ -566,7 +580,7 @@ button:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-top: 20px;
+    padding-top: 14px;
     border-top: 1px solid var(--line);
 }
 
@@ -692,30 +706,6 @@ button:focus-visible {
         display: block;
     }
 
-    .spot-modal-body {
-        padding: 32px 32px 28px;
-    }
-}
-
-@media (min-width: 992px) {
-    .spot-modal {
-        flex-direction: row;
-        min-height: 500px;
-    }
-
-    .spot-modal-media {
-        flex: 0 0 44%;
-        height: auto;
-    }
-
-    .spot-modal-body {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .spot-modal-nav {
-        margin-top: auto;
-    }
 }
 
 @media (min-width: 1200px) {
