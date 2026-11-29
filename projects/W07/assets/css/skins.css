@@ -1,21 +1,48 @@
 /* Content */
 
 .skin-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
     height: 100%;
-    padding: 1rem;
+    padding: 1rem 1rem 1.1rem;
     background: var(--surface);
     border: 0;
+    border-bottom: 4px solid transparent;
     clip-path: polygon(0 0, 100% 0, 100% 92%, 94% 100%, 0 100%);
     color: var(--text);
+    cursor: pointer;
     text-align: left;
-    transition: background 0.2s;
+    transition: transform 0.25s ease, background 0.2s, border-color 0.2s;
+}
+
+/* Chevron, always visible so the card reads as clickable */
+.skin-card::after {
+    content: "";
+    position: absolute;
+    right: 1.9rem;
+    bottom: 1.4rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-top: 3px solid var(--red);
+    border-right: 3px solid var(--red);
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
 }
 
 .skin-card:hover {
     background: var(--surface-alt);
+    border-bottom-color: var(--red);
+    transform: translateY(-6px);
+}
+
+.skin-card:hover::after {
+    transform: translateX(5px) rotate(45deg);
+}
+
+.skin-card:active {
+    transform: translateY(-2px);
 }
 
 .skin-card:focus-visible {
@@ -23,6 +50,7 @@
 }
 
 .skin-image {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -30,25 +58,49 @@
     aspect-ratio: 16 / 9;
     margin-bottom: 1rem;
     padding: 1rem;
-    background: var(--background);
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--surface-alt), var(--background));
     text-align: center;
 }
 
+/* Red diagonal slash, same as the hero */
+.skin-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 68%, hsla(355, 100%, 64%, 0.45) 68%, hsla(355, 100%, 64%, 0.45) 68.7%, transparent 68.7%);
+    pointer-events: none;
+}
+
 .skin-image img {
+    position: relative;
     width: 100%;
     height: 100%;
     object-fit: contain;
+    filter: drop-shadow(0 8px 12px hsla(0, 0%, 0%, 0.5));
+    transition: transform 0.35s ease;
+}
+
+.skin-card:hover .skin-image img {
+    transform: scale(1.08);
 }
 
 .skin-name {
+    padding-right: 2rem;
     font-family: var(--display-font);
     font-size: 1.7rem;
     font-weight: 600;
     line-height: 1.1;
     text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+.skin-card:hover .skin-name {
+    color: var(--red);
 }
 
 .skin-meta {
+    padding-right: 2rem;
     color: var(--muted);
     font-size: 0.9rem;
 }
@@ -56,25 +108,63 @@
 /* Preview */
 
 .skin-preview {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 16rem;
     margin-bottom: 1.5rem;
     padding: 1.5rem;
-    background: var(--background);
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--surface-alt), var(--background));
+    border-left: 4px solid var(--red);
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 95% 100%, 0 100%);
     text-align: center;
 }
 
+/* Red diagonal slash, same as the hero */
+.skin-preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 72%, hsla(355, 100%, 64%, 0.4) 72%, hsla(355, 100%, 64%, 0.4) 72.5%, transparent 72.5%);
+    pointer-events: none;
+}
+
 .skin-preview img {
+    position: relative;
     max-width: 100%;
     max-height: 22rem;
+    filter: drop-shadow(0 16px 24px hsla(0, 0%, 0%, 0.55));
 }
 
 /* Responsive */
 
+@media (max-width: 575.98px) {
+    .skin-name {
+        font-size: 1.5rem;
+    }
+
+    .skin-preview {
+        min-height: 12rem;
+        padding: 1rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .skin-card {
+    .skin-card,
+    .skin-card::after,
+    .skin-image img,
+    .skin-name {
         transition: none;
+    }
+
+    .skin-card:hover,
+    .skin-card:hover .skin-image img {
+        transform: none;
+    }
+
+    .skin-card:hover::after {
+        transform: rotate(45deg);
     }
 }

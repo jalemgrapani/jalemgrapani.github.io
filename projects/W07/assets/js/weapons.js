@@ -35,7 +35,11 @@ function displayWeapons() {
 
 function displayWeaponDetail(weapon) {
     const stats = weapon.weaponStats;
-    let content = `<img class="weapon-detail-image" src="${weapon.displayIcon}" alt="${weapon.displayName}">`;
+    let content = `
+        <div class="weapon-detail-stage">
+            <img class="weapon-detail-image" src="${weapon.displayIcon}" alt="${weapon.displayName}">
+        </div>
+    `;
 
     if (!stats) {
         content += `<p class="message mb-0">This weapon has no stats listed.</p>`;
@@ -53,6 +57,7 @@ function displayWeaponDetail(weapon) {
             .join("");
 
         content += `
+            <span class="detail-label">Stats</span>
             <dl class="stat-list">
                 ${createStat("Cost", cost)}
                 ${createStat("Fire rate", `${stats.fireRate} per second`)}
@@ -61,10 +66,13 @@ function displayWeaponDetail(weapon) {
                 ${createStat("Equip", `${stats.equipTimeSeconds} s`)}
                 ${createStat("Wall penetration", getLastWord(stats.wallPenetration))}
             </dl>
-            <table class="table table-sm damage-table">
-                <thead><tr><th>Range</th><th>Head</th><th>Body</th><th>Leg</th></tr></thead>
-                <tbody>${rows}</tbody>
-            </table>
+            <span class="detail-label">Damage by range</span>
+            <div class="table-responsive">
+                <table class="table table-sm damage-table">
+                    <thead><tr><th>Range</th><th>Head</th><th>Body</th><th>Leg</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
         `;
     }
 

@@ -3,12 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Browse VALORANT agents, maps, weapons and skins." />
+    <meta
+      name="description"
+      content="Browse VALORANT agents, maps, weapons and skins."
+    />
     <title>Valorant API</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
     <!-- Custom Styles -->
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/home.css" />
@@ -20,15 +31,48 @@
         <nav class="navbar navbar-expand-xl">
           <div class="container">
             <a class="navbar-brand" href="index.html">Valorant</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
             <div class="collapse navbar-collapse" id="navbarNav">
               <ul class="navbar-nav ms-auto gap-xl-2 align-items-xl-center">
-                <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="agents.html">Agents</a></li>
-                <li class="nav-item"><a class="nav-link" href="maps.html">Maps</a></li>
-                <li class="nav-item"><a class="nav-link" href="weapons.html">Weapons</a></li>
-                <li class="nav-item"><a class="nav-link" href="skins.html">Skins</a></li>
-                <li class="nav-item ms-xl-2"><a class="btn btn-red btn-sm px-3" href="https://playvalorant.com/" target="_blank" rel="noopener">Play for free</a></li>
+                <li class="nav-item">
+                  <a
+                    class="nav-link active"
+                    href="index.html"
+                    aria-current="page"
+                    >Home</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="agents.html">Agents</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="maps.html">Maps</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="weapons.html">Weapons</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="skins.html">Skins</a>
+                </li>
+                <li class="nav-item ms-xl-2">
+                  <a
+                    class="btn btn-red btn-sm px-3"
+                    href="https://playvalorant.com/"
+                    target="_blank"
+                    rel="noopener"
+                    >Play for free</a
+                  >
+                </li>
               </ul>
             </div>
           </div>
@@ -40,10 +84,18 @@
         <div class="container">
           <div class="row align-items-center">
             <div class="col-12 col-lg-6 py-5">
-              <h1 class="display hero-title">Pick your agent. Learn the map. Build your Valorant.</h1>
-              <p class="hero-lead">Agents, maps, weapons and skins, all in one place.</p>
-              <a href="agents.html" class="btn btn-red btn-lg me-2 mb-2">Browse agents</a>
-              <a href="maps.html" class="btn btn-ghost btn-lg mb-2">Browse maps</a>
+              <h1 class="display hero-title">
+                Pick your agent. Learn the map. Build your Valorant.
+              </h1>
+              <p class="hero-lead">
+                Agents, maps, weapons and skins, all in one place.
+              </p>
+              <a href="agents.html" class="btn btn-red btn-lg me-2 mb-2"
+                >Browse agents</a
+              >
+              <a href="maps.html" class="btn btn-ghost btn-lg mb-2"
+                >Browse maps</a
+              >
             </div>
             <div class="col-12 col-lg-6">
               <div class="hero-stage">
@@ -59,10 +111,114 @@
       <main class="section">
         <div class="container">
           <div class="row g-3">
-            <div class="col-12 col-md-6"><a class="tile" href="agents.html"><span class="display tile-title">Agents</span><span class="tile-text">Roles, biographies and abilities for every playable agent.</span></a></div>
-            <div class="col-12 col-md-6"><a class="tile" href="maps.html"><span class="display tile-title">Maps</span><span class="tile-text">Site layouts, minimaps and the story behind each map.</span></a></div>
-            <div class="col-12 col-md-6"><a class="tile" href="weapons.html"><span class="display tile-title">Weapons</span><span class="tile-text">Cost, fire rate and damage.</span></a></div>
-            <div class="col-12 col-md-6"><a class="tile" href="skins.html"><span class="display tile-title">Skins</span><span class="tile-text">The full skin catalog.</span></a></div>
+            <div class="col-12 col-md-6">
+              <a class="tile" href="agents.html">
+                <span class="tile-index" aria-hidden="true">01</span>
+                <span class="tile-body">
+                  <span class="display tile-title">Agents</span>
+                  <span class="tile-text"
+                    >Roles, biographies and abilities for every playable
+                    agent.</span
+                  >
+                </span>
+                <span class="tile-cta">
+                  Browse agents
+                  <span class="tile-arrow" aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="square"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <a class="tile" href="maps.html">
+                <span class="tile-index" aria-hidden="true">02</span>
+                <span class="tile-body">
+                  <span class="display tile-title">Maps</span>
+                  <span class="tile-text"
+                    >Site layouts, minimaps and the story behind each map.</span
+                  >
+                </span>
+                <span class="tile-cta">
+                  Browse maps
+                  <span class="tile-arrow" aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="square"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <a class="tile" href="weapons.html">
+                <span class="tile-index" aria-hidden="true">03</span>
+                <span class="tile-body">
+                  <span class="display tile-title">Weapons</span>
+                  <span class="tile-text">Cost, fire rate and damage.</span>
+                </span>
+                <span class="tile-cta">
+                  Browse weapons
+                  <span class="tile-arrow" aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="square"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <a class="tile" href="skins.html">
+                <span class="tile-index" aria-hidden="true">04</span>
+                <span class="tile-body">
+                  <span class="display tile-title">Skins</span>
+                  <span class="tile-text">The full skin catalog.</span>
+                </span>
+                <span class="tile-cta">
+                  Browse skins
+                  <span class="tile-arrow" aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="square"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </main>
@@ -72,7 +228,13 @@
         <div class="container">
           <div class="row justify-content-center">
             <div class="col-12 col-lg-9">
-              <p class="mb-0 text-center">&copy; <span id="footerYear">2026</span> Fan-made, non-commercial project. Not affiliated with or endorsed by Riot Games, Inc. VALORANT and Riot Games are trademarks or registered trademarks of Riot Games, Inc. Data and images come from valorant-api.com.</p>
+              <p class="mb-0 text-center">
+                &copy; <span id="footerYear">2026</span> Fan-made,
+                non-commercial project. Not affiliated with or endorsed by Riot
+                Games, Inc. VALORANT and Riot Games are trademarks or registered
+                trademarks of Riot Games, Inc. Data and images come from
+                valorant-api.com.
+              </p>
             </div>
           </div>
         </div>
@@ -80,7 +242,11 @@
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
     <script src="assets/js/nav.js"></script>
     <script src="assets/js/api.js"></script>
     <script src="assets/js/functions.js"></script>

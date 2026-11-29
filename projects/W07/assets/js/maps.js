@@ -19,15 +19,24 @@ function displayMaps() {
 }
 
 function displayMapDetail(map) {
-    const minimap = map.displayIcon ? `<img class="minimap" src="${map.displayIcon}" alt="Minimap of ${map.displayName}">` : "";
+    const minimap = map.displayIcon
+        ? `<div class="col-12 col-md-5">
+               <div class="minimap-frame">
+                   <span class="detail-label">Minimap</span>
+                   <img class="minimap" src="${map.displayIcon}" alt="Minimap of ${map.displayName}">
+               </div>
+           </div>`
+        : "";
 
     detailTitle.textContent = map.displayName;
     detailBody.innerHTML = `
         <img class="detail-image" src="${map.splash}" alt="${map.displayName}">
         <div class="row g-4">
-            <div class="col-12 col-md-5">${minimap}</div>
-            <div class="col-12 col-md-7">
-                <p class="fw-bold">${map.tacticalDescription || "Special map"}</p>
+            ${minimap}
+            <div class="col-12 ${map.displayIcon ? "col-md-7" : ""} detail-info">
+                <span class="detail-label">Layout</span>
+                <p class="detail-tag">${map.tacticalDescription || "Special map"}</p>
+                <span class="detail-label">Story</span>
                 <p class="detail-text mb-0">${map.narrativeDescription || "No description available."}</p>
             </div>
         </div>

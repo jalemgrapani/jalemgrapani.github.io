@@ -1,27 +1,38 @@
 /* Header */
 
 .agent-header {
-    padding: 4rem 0 0;
+    padding: 3.5rem 0 0;
+    overflow: hidden;
+    background:
+        linear-gradient(115deg, transparent 62%, var(--red) 62%, var(--red) 62.4%, transparent 62.4%),
+        var(--background);
 }
 
 .role-tag {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     margin-bottom: 1rem;
-    padding: 0.2rem 0.9rem;
-    border: 2px solid var(--red);
-    font-weight: 700;
+    padding: 0.35rem 1.25rem 0.35rem 0.9rem;
+    background: var(--surface);
+    border-left: 4px solid var(--red);
+    clip-path: polygon(0 0, 100% 0, 100% 60%, 92% 100%, 0 100%);
+    font-family: var(--display-font);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .role-icon {
-    width: 1.4rem;
-    height: 1.4rem;
+    width: 1.5rem;
+    height: 1.5rem;
 }
 
 .agent-title {
     margin-bottom: 1.5rem;
     font-size: clamp(4rem, 11vw, 8rem);
+    text-align: left;
 }
 
 .agent-bio {
@@ -31,41 +42,96 @@
     font-size: 1.1rem;
 }
 
+/* Agent stage */
+
 .agent-stage {
     position: relative;
-    min-height: 32rem;
+    height: clamp(24rem, 48vw, 38rem);
     overflow: hidden;
     background: linear-gradient(160deg, var(--type, var(--surface-alt)), var(--surface));
-    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+    clip-path: polygon(12% 0, 100% 0, 100% 92%, 88% 100%, 0 100%);
+}
+
+/* Red diagonal slash, same as the hero */
+.agent-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(115deg, transparent 58%, hsla(355, 100%, 64%, 0.5) 58%, hsla(355, 100%, 64%, 0.5) 58.6%, transparent 58.6%);
+    pointer-events: none;
 }
 
 .agent-stage-back {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    height: 90%;
-    max-width: none;
-    opacity: 0.25;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.2;
 }
 
 .agent-stage-image {
     position: absolute;
+    right: 0;
     bottom: 0;
-    left: 50%;
+    left: 0;
+    z-index: 2;
+    width: 100%;
     height: 100%;
-    max-width: none;
-    transform: translateX(-50%);
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 20px 40px hsla(0, 0%, 0%, 0.6));
 }
 
 /* Content */
 
+.ability-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-left: 1rem;
+    border-left: 4px solid var(--red);
+}
+
+.ability-head .section-title {
+    margin: 0;
+    text-align: left;
+}
+
+.ability-hint {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.ability-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
 .ability-row {
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--line);
+    padding: 1.25rem 1.5rem 1.5rem 1.75rem;
+    background: var(--surface);
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 0 100%);
+}
+
+/* Red accent edge */
+.ability-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--line);
 }
 
 .keycap {
@@ -94,13 +160,15 @@
 
 .ability-info {
     flex: 1;
+    min-width: 0;
 }
 
 .ability-name {
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.3rem;
     font-family: var(--display-font);
-    font-size: 1.8rem;
+    font-size: 1.9rem;
     font-weight: 600;
+    letter-spacing: 0.02em;
     line-height: 1;
     text-transform: uppercase;
 }
@@ -108,12 +176,56 @@
 .ability-text {
     margin: 0;
     color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Ultimate stands out */
+.ability-row[data-slot="Ultimate"]::before {
+    background: var(--red);
+}
+
+.ability-row[data-slot="Ultimate"] .keycap {
+    background: var(--red);
+    border-color: var(--red-dark);
+    color: var(--background);
+}
+
+.ability-row[data-slot="Ultimate"] .ability-name {
+    color: var(--red);
 }
 
 /* Responsive */
 
 @media (max-width: 991.98px) {
+    .agent-header {
+        padding-top: 2.5rem;
+    }
+
     .agent-stage {
-        min-height: 24rem;
+        height: clamp(22rem, 70vw, 30rem);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ability-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ability-row {
+        gap: 0.75rem;
+        padding: 1rem 1.25rem 1.25rem 1.5rem;
+    }
+
+    .keycap {
+        width: 2.4rem;
+        height: 2.4rem;
+        font-size: 1.4rem;
+    }
+
+    .ability-icon {
+        width: 3rem;
+        height: 3rem;
     }
 }

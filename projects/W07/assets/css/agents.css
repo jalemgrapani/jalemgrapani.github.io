@@ -1,3 +1,5 @@
+
+
 /* Content */
 
 .agent-card {
@@ -10,10 +12,26 @@
     clip-path: polygon(0 0, 100% 0, 100% 92%, 88% 100%, 0 100%);
     color: var(--text);
     text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.2s;
+}
+
+/* Red diagonal slash, same as the hero */
+.agent-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 58%, hsla(355, 100%, 64%, 0.45) 58%, hsla(355, 100%, 64%, 0.45) 58.6%, transparent 58.6%);
+    pointer-events: none;
 }
 
 .agent-card:hover {
     border-bottom-color: var(--red);
+    transform: translateY(-6px);
+}
+
+.agent-card:active {
+    transform: translateY(-2px);
 }
 
 .agent-card:focus-visible {
@@ -27,6 +45,12 @@
     height: 100%;
     max-width: none;
     transform: translateX(-50%);
+    transform-origin: bottom center;
+    transition: transform 0.35s ease;
+}
+
+.agent-card:hover .agent-image {
+    transform: translateX(-50%) scale(1.06);
 }
 
 .agent-info {
@@ -41,6 +65,23 @@
     background: linear-gradient(transparent, hsla(210, 40%, 8%, 0.95));
 }
 
+/* Chevron, always visible so the card reads as clickable */
+.agent-info::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin: 0 1.25rem 0 auto;
+    border-top: 3px solid var(--red);
+    border-right: 3px solid var(--red);
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+}
+
+.agent-card:hover .agent-info::after {
+    transform: translateX(5px) rotate(45deg);
+}
+
 .agent-role-icon {
     width: 1.6rem;
     height: 1.6rem;
@@ -52,4 +93,46 @@
     font-weight: 700;
     line-height: 1;
     text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+.agent-card:hover .agent-name {
+    color: var(--red);
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+    .search-box {
+        min-height: 3.25rem;
+    }
+
+    .search-field {
+        height: 3.25rem;
+        font-size: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .search-box,
+    .agent-card,
+    .agent-image,
+    .agent-info::after,
+    .agent-name {
+        transition: none;
+    }
+
+    .agent-card:hover,
+    .agent-card:hover .agent-image,
+    .agent-card:hover .agent-info::after {
+        transform: none;
+    }
+
+    .agent-card:hover .agent-image {
+        transform: translateX(-50%);
+    }
+
+    .agent-card:hover .agent-info::after {
+        transform: rotate(45deg);
+    }
 }

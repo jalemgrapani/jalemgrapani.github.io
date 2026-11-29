@@ -12,11 +12,28 @@
     border-bottom: 4px solid transparent;
     clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 0 100%);
     color: var(--text);
+    cursor: pointer;
     text-align: left;
+    transition: transform 0.25s ease, border-color 0.2s;
+}
+
+/* Red diagonal slash, same as the hero */
+.map-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(115deg, transparent 70%, hsla(355, 100%, 64%, 0.4) 70%, hsla(355, 100%, 64%, 0.4) 70.5%, transparent 70.5%);
+    pointer-events: none;
 }
 
 .map-card:hover {
     border-bottom-color: var(--red);
+    transform: translateY(-6px);
+}
+
+.map-card:active {
+    transform: translateY(-2px);
 }
 
 .map-card:focus-visible {
@@ -31,7 +48,7 @@
 }
 
 .map-card:hover .map-image {
-    transform: scale(1.05);
+    transform: scale(1.06);
 }
 
 .map-info {
@@ -39,10 +56,29 @@
     right: 0;
     bottom: 0;
     left: 0;
+    z-index: 2;
     display: flex;
     flex-direction: column;
-    padding: 3rem 1.25rem 1rem;
-    background: linear-gradient(transparent, hsla(210, 40%, 8%, 0.92));
+    padding: 3rem 4rem 1rem 1.25rem;
+    background: linear-gradient(transparent, hsla(210, 40%, 8%, 0.95));
+}
+
+/* Chevron, always visible so the card reads as clickable */
+.map-info::after {
+    content: "";
+    position: absolute;
+    right: 1.9rem;
+    bottom: 1.6rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-top: 3px solid var(--red);
+    border-right: 3px solid var(--red);
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+}
+
+.map-card:hover .map-info::after {
+    transform: translateX(5px) rotate(45deg);
 }
 
 .map-name {
@@ -51,6 +87,11 @@
     font-weight: 700;
     line-height: 1;
     text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+.map-card:hover .map-name {
+    color: var(--red);
 }
 
 .map-sites {
@@ -58,13 +99,57 @@
     font-size: 0.9rem;
 }
 
-.minimap {
-    width: 100%;
+/* Detail popup (map only, shared popup styles live in style.css) */
+
+.detail-image {
+    max-height: 20rem;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 95% 100%, 0 100%);
+}
+
+.detail-tag {
+    margin-bottom: 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.detail-info {
+    text-align: left;
+}
+
+.minimap-frame {
+    padding: 0.9rem 1rem 1rem;
     background: var(--surface-alt);
+    border-left: 4px solid var(--line);
+}
+
+.minimap {
+    display: block;
+    width: 100%;
+    background: transparent;
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+    .map-name {
+        font-size: 2rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .map-image {
+    .map-card,
+    .map-image,
+    .map-info::after,
+    .map-name {
         transition: none;
+    }
+
+    .map-card:hover,
+    .map-card:hover .map-image {
+        transform: none;
+    }
+
+    .map-card:hover .map-info::after {
+        transform: rotate(45deg);
     }
 }

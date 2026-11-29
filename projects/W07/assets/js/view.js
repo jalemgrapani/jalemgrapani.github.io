@@ -25,7 +25,7 @@ function displayAbilities(abilities) {
 
     abilityContainer.innerHTML = visibleAbilities
         .map((ability) => `
-            <div class="ability-row">
+            <div class="ability-row" data-slot="${ability.slot}">
                 <span class="keycap">${abilityKeys[ability.slot]}</span>
                 <img class="ability-icon" src="${ability.displayIcon}" alt="">
                 <div class="ability-info">
