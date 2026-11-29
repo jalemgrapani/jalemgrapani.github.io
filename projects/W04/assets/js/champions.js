@@ -1,6 +1,9 @@
 // Variables
 var container = document.getElementById("championContainer");
 var pagination = document.getElementById("pagination");
+var searchInput = document.getElementById("searchInput");
+var searchStatus = document.getElementById("searchStatus");
+var allChampions = [];
 var champions = [];
 var currentPage = 1;
 var perPage = 20;
@@ -28,7 +31,32 @@ function changeImage(image) {
   }
 }
 
+function displayNoResults() {
+  container.innerHTML =
+    '<div class="col-12 search-empty">' +
+    '<p class="search-message">No champion matches "<span class="search-term" id="searchTermText"></span>".</p>' +
+    '<p class="search-message-note">Check the spelling and try again.</p>' +
+    "</div>";
+
+  // textContent keeps typed text from running as HTML
+  document.getElementById("searchTermText").textContent =
+    searchInput.value.trim();
+}
+
+// Always shows how many champions are listed, with or without a search
+function displayStatus() {
+  searchStatus.textContent =
+    "Showing " +
+    champions.length +
+    (champions.length === 1 ? " champion" : " champions");
+}
+
 function displayChampions() {
+  if (champions.length === 0) {
+    displayNoResults();
+    return;
+  }
+
   var start = (currentPage - 1) * perPage;
   var pageChampions = champions.slice(start, start + perPage);
   var content = "";
@@ -96,6 +124,12 @@ function displayPagination() {
   var nextClass = "";
   var content = "";
 
+  // No results, so no page buttons
+  if (champions.length === 0) {
+    pagination.innerHTML = "";
+    return;
+  }
+
   if (currentPage === 1) {
     prevClass = " disabled";
   }
@@ -152,12 +186,32 @@ async function getChampions() {
   );
   var data = await response.json();
 
-  champions = Object.values(data.data);
+  allChampions = Object.values(data.data);
+  champions = allChampions;
   displayChampions();
   displayPagination();
+  displayStatus();
 }
 
 // Events
+searchInput.addEventListener("input", () => {
+  // Wait until the champion list has loaded
+  if (allChampions.length === 0) {
+    return;
+  }
+
+  var term = searchInput.value.trim().toLowerCase();
+
+  champions = allChampions.filter((champion) => {
+    return champion.name.toLowerCase().includes(term);
+  });
+  currentPage = 1;
+
+  displayChampions();
+  displayPagination();
+  displayStatus();
+});
+
 pagination.addEventListener("click", (event) => {
   var button = event.target.closest("button");
 

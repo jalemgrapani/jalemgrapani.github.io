@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Read a League of Legends champion's role and lore."
+      content="Read a League of Legends champion's role, lore, abilities and stats."
     />
     <title>Champion Profile | League of Legends</title>
     <link
@@ -31,7 +31,10 @@
   </head>
 
   <body>
-    <div class="container-fluid px-0 d-flex flex-column min-vh-100">
+    <div
+      class="container-fluid px-0 d-flex flex-column min-vh-100"
+      id="championPage"
+    >
       <!-- Navigation -->
       <div>
         <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
@@ -62,7 +65,7 @@
                   >
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="search.html">Search</a>
+                  <a class="nav-link" href="items.html">Items</a>
                 </li>
                 <li class="nav-item">
                   <a
@@ -89,48 +92,72 @@
       </div>
 
       <!-- Header -->
-      <div
-        class="champion-hero position-relative overflow-hidden d-flex align-items-end"
-      >
-        <img
-          id="championImage"
-          class="champion-hero-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
-          alt=""
-        />
-        <div
-          class="champion-hero-overlay position-absolute top-0 start-0 w-100 h-100"
-        ></div>
-        <div class="container position-relative pb-5">
-          <span
-            class="attribute-box d-inline-block px-3 py-1 rounded-pill fw-bold"
-            id="championRole"
-            >Role</span
-          >
-          <h1 class="hero-title mb-2" id="championName">Loading...</h1>
+      <header class="champion-hero">
+        <img id="championImage" class="champion-hero-img" alt="" />
+        <div class="champion-hero-overlay"></div>
+        <div class="container champion-hero-content">
+          <a class="back-link" href="champions.html">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+            All champions
+          </a>
+          <p class="champion-title" id="championTitle"></p>
+          <h1 class="hero-title" id="championName">Loading...</h1>
+          <div class="role-list" id="championRole"></div>
         </div>
-      </div>
+      </header>
 
       <!-- Content -->
-      <div class="section">
+      <main class="section">
         <div class="container">
-          <div class="row">
+          <div class="row g-4">
             <div class="col-12 col-lg-8">
-              <h2 class="section-title">Lore</h2>
-              <p class="lore" id="championDescription">
-                Loading champion details...
-              </p>
-              <a
-                href="champions.html"
-                class="btn btn-gold btn-lg fw-bold me-2 mb-2"
-                >Back to Champions</a
-              >
-              <a href="search.html" class="btn btn-outline-light btn-lg mb-2"
-                >Search Another Champion</a
-              >
+              <section class="panel">
+                <h2 class="panel-title">Lore</h2>
+                <div class="lore" id="championDescription">
+                  <p>Loading champion details...</p>
+                </div>
+              </section>
+
+              <section class="panel">
+                <h2 class="panel-title">Abilities</h2>
+                <div class="ability-list" id="abilityList"></div>
+              </section>
+
+              <div class="actions">
+                <a href="champions.html" class="btn btn-gold fw-bold px-4"
+                  >Back to Champions</a
+                >
+                <a
+                  href="champions.html#searchInput"
+                  class="btn btn-outline-light px-4"
+                  >Search Another Champion</a
+                >
+              </div>
             </div>
+
+            <aside class="col-12 col-lg-4">
+              <section class="panel panel-sticky">
+                <h2 class="panel-title">Ratings</h2>
+                <div class="rating-list" id="ratingList"></div>
+                <h2 class="panel-title panel-title-spaced">Base stats</h2>
+                <dl class="stat-list" id="statList"></dl>
+              </section>
+            </aside>
           </div>
         </div>
-      </div>
+      </main>
 
       <!-- Footer -->
       <div class="mt-auto">
