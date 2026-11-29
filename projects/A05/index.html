@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -29,8 +29,8 @@
   <body>
     <div class="container-fluid p-0">
       <!-- Navigation -->
-      <div>
-        <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <header>
+        <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Main">
           <div class="container">
             <a class="navbar-brand fs-4 fw-bold" href="#home">WanderPalawan</a>
             <button
@@ -45,232 +45,270 @@
               <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="menu">
-              <ul class="navbar-nav align-items-end ms-auto fw-medium">
+              <ul class="navbar-nav align-items-end align-items-lg-center ms-auto fw-medium">
                 <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#spots">Tourist Spots</a></li>
+                <li class="nav-item"><a class="nav-link" href="#beaches">Beaches</a></li>
+                <li class="nav-item"><a class="nav-link" href="#parks">Parks and Lakes</a></li>
+                <li class="nav-item"><a class="nav-link" href="#adventure">Adventure</a></li>
                 <li class="nav-item"><a class="nav-link" href="#tips">Travel Tips</a></li>
                 <li class="nav-item"><a class="nav-link" href="#season">When to Go</a></li>
               </ul>
             </div>
           </div>
         </nav>
-      </div>
+      </header>
 
-      <!-- Hero -->
-      <div id="home" class="hero d-flex align-items-end text-white">
-        <div class="container">
-          <div class="row">
-            <div class="col-12 col-lg-9">
-              <h1 class="hero-title fw-bold">Lagoons, Shipwrecks and a River Inside a Mountain</h1>
-              <p class="hero-text text-white text-opacity-75 my-4">
-                Palawan packs limestone cliffs, WWII wrecks and two UNESCO sites into one island. Pick a spot and plan your trip.
-              </p>
-              <div class="d-flex flex-wrap gap-2">
-                <a href="#spots" class="btn btn-main border-2 fw-bold rounded-pill">Browse Tourist Spots</a>
-                <a href="#season" class="btn btn-ghost border-2 fw-bold rounded-pill">Find the Best Month</a>
+      <main>
+        <!-- Hero -->
+        <section id="home" class="hero d-flex align-items-end text-white" aria-labelledby="heroTitle">
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-lg-9">
+                <p class="hero-eyebrow">Palawan, Philippines</p>
+                <h1 class="hero-title fw-bold" id="heroTitle">Lagoons, Shipwrecks and a River Inside a Mountain</h1>
+                <p class="hero-text text-white text-opacity-75 my-4">
+                  Palawan packs limestone cliffs, WWII wrecks and two UNESCO sites into one island. Pick a spot and plan your trip.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="#beaches" class="btn btn-main border-2 fw-bold rounded-pill">Browse Tourist Spots</a>
+                  <a href="#season" class="btn btn-ghost border-2 fw-bold rounded-pill">Find the Best Month</a>
+                </div>
               </div>
             </div>
           </div>
+        </section>
 
-          <div class="row mt-5 pt-lg-4 g-3">
-            <div class="col-12 col-md-4">
-              <div class="fs-3 fw-bold lh-sm">2</div>
-              <div class="text-white text-opacity-75">UNESCO World Heritage Sites</div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="fs-3 fw-bold lh-sm" id="spotTotal">18</div>
-              <div class="text-white text-opacity-75">Spots to Explore</div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="fs-3 fw-bold lh-sm">Nov to May</div>
-              <div class="text-white text-opacity-75">Best Months to Visit</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Spots -->
-      <div id="spots" class="section">
-        <div class="container">
-          <div class="row">
-            <div class="col-12 col-lg-7">
-              <h2 class="section-title fw-bold">Where Do You Want to Go?</h2>
-              <p class="section-text text-body-secondary mt-2">
-                Filter by the kind of trip you want, then tap a spot for details and a local tip.
-              </p>
+        <!-- Stats -->
+        <section class="stats" aria-label="Palawan at a glance">
+          <div class="container">
+            <div class="row g-0">
+              <div class="col-12 col-md-4 stat">
+                <p class="stat-number">2</p>
+                <p class="stat-label">UNESCO World Heritage Sites</p>
+              </div>
+              <div class="col-12 col-md-4 stat">
+                <p class="stat-number" id="spotTotal">18</p>
+                <p class="stat-label">Spots to Explore</p>
+              </div>
+              <div class="col-12 col-md-4 stat">
+                <p class="stat-number">Nov to May</p>
+                <p class="stat-label">Best Months to Visit</p>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div class="mt-4">
-            <div id="filters" class="row g-2 g-lg-3" role="group" aria-label="Filter tourist spots"></div>
-            <p id="spotCount" class="small text-body-secondary mt-3 mb-4" aria-live="polite"></p>
-          </div>
-
-          <div id="spotGrid" class="row g-3 g-lg-4"></div>
-        </div>
-      </div>
-
-      <!-- Tips -->
-      <div id="tips" class="section section-tint">
-        <div class="container">
-          <div class="row">
-            <div class="col-12 col-lg-4 mb-4 mb-lg-0">
-              <h2 class="section-title fw-bold">Sort These Out Before You Go</h2>
-              <p class="section-text text-body-secondary mt-2">Four things that make the trip smoother.</p>
+        <!-- Beaches and Lagoons -->
+        <section id="beaches" class="section category category-light" aria-labelledby="beachesTitle">
+          <div class="container">
+            <div class="category-head">
+              <span class="category-number" aria-hidden="true">01</span>
+              <div class="category-intro">
+                <p class="eyebrow"><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i> Swim, kayak, unwind</p>
+                <h2 class="section-title fw-bold" id="beachesTitle">Beaches and Lagoons</h2>
+                <p class="section-text text-body-secondary mt-2">
+                  Emerald water, hidden coves and long white shores. Start here if your idea of a perfect day involves a boat and a swim.
+                </p>
+              </div>
+              <p class="category-count" id="beachesCount"></p>
             </div>
-            <div class="col-12 col-lg-8">
-              <div class="d-flex gap-3 py-4 border-top">
-                <div class="tip-icon d-flex flex-shrink-0 align-items-center justify-content-center rounded-circle bg-white">
-                  <i class="fa-solid fa-plane-arrival"></i>
-                </div>
-                <div>
-                  <h3 class="fs-5 fw-bold mb-1">Getting There</h3>
+            <ul class="spot-grid list-unstyled" data-category="Beaches and Lagoons" data-count="beachesCount"></ul>
+          </div>
+        </section>
+
+        <!-- Parks and Lakes -->
+        <section id="parks" class="section category category-tint" aria-labelledby="parksTitle">
+          <div class="container">
+            <div class="category-head">
+              <span class="category-number" aria-hidden="true">02</span>
+              <div class="category-intro">
+                <p class="eyebrow"><i class="fa-solid fa-tree" aria-hidden="true"></i> Nature and wildlife</p>
+                <h2 class="section-title fw-bold" id="parksTitle">Parks and Lakes</h2>
+                <p class="section-text text-body-secondary mt-2">
+                  A river inside a mountain, clear lakes ringed by cliffs and giraffes on a tropical island.
+                </p>
+              </div>
+              <p class="category-count" id="parksCount"></p>
+            </div>
+            <ul class="spot-grid list-unstyled" data-category="Parks and Lakes" data-count="parksCount"></ul>
+          </div>
+        </section>
+
+        <!-- Adventure and Diving -->
+        <section id="adventure" class="section category category-dark" aria-labelledby="adventureTitle">
+          <div class="container">
+            <div class="category-head">
+              <span class="category-number" aria-hidden="true">03</span>
+              <div class="category-intro">
+                <p class="eyebrow"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i> Dive, climb, trek</p>
+                <h2 class="section-title fw-bold" id="adventureTitle">Adventure and Diving</h2>
+                <p class="section-text mt-2">
+                  Island hopping, waterfall treks, rock climbs and viewpoint hikes for travelers who like to earn the view.
+                </p>
+              </div>
+              <p class="category-count" id="adventureCount"></p>
+            </div>
+            <ul class="spot-grid list-unstyled" data-category="Adventure and Diving" data-count="adventureCount"></ul>
+          </div>
+        </section>
+
+        <!-- Tips -->
+        <section id="tips" class="section" aria-labelledby="tipsTitle">
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-lg-7">
+                <p class="eyebrow">Plan ahead</p>
+                <h2 class="section-title fw-bold" id="tipsTitle">Sort These Out Before You Go</h2>
+                <p class="section-text text-body-secondary mt-2">Four things that make the trip smoother.</p>
+              </div>
+            </div>
+
+            <div class="row g-3 g-lg-4 mt-2">
+              <div class="col-12 col-md-6 col-lg-3">
+                <article class="tip-card">
+                  <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-plane-arrival"></i></span>
+                  <h3 class="fs-5 fw-bold mb-2">Getting There</h3>
                   <p class="text-body-secondary mb-0">
                     Fly into Puerto Princesa, Busuanga (Coron) or El Nido, then continue by van or boat.
                   </p>
-                </div>
+                </article>
               </div>
-              <div class="d-flex gap-3 py-4 border-top">
-                <div class="tip-icon d-flex flex-shrink-0 align-items-center justify-content-center rounded-circle bg-white">
-                  <i class="fa-solid fa-sun"></i>
-                </div>
-                <div>
-                  <h3 class="fs-5 fw-bold mb-1">Pack for Sun and Sea</h3>
+              <div class="col-12 col-md-6 col-lg-3">
+                <article class="tip-card">
+                  <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-sun"></i></span>
+                  <h3 class="fs-5 fw-bold mb-2">Pack for Sun and Sea</h3>
                   <p class="text-body-secondary mb-0">
                     Bring reef-safe sunscreen, a dry bag, water shoes and a hat.
                   </p>
-                </div>
+                </article>
               </div>
-              <div class="d-flex gap-3 py-4 border-top">
-                <div class="tip-icon d-flex flex-shrink-0 align-items-center justify-content-center rounded-circle bg-white">
-                  <i class="fa-solid fa-money-bill-wave"></i>
-                </div>
-                <div>
-                  <h3 class="fs-5 fw-bold mb-1">Bring cash</h3>
+              <div class="col-12 col-md-6 col-lg-3">
+                <article class="tip-card">
+                  <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-money-bill-wave"></i></span>
+                  <h3 class="fs-5 fw-bold mb-2">Bring Cash</h3>
                   <p class="text-body-secondary mb-0">
                     ATMs are limited outside town centers. Carry pesos for entrance and eco fees.
                   </p>
-                </div>
+                </article>
               </div>
-              <div class="d-flex gap-3 py-4 border-top">
-                <div class="tip-icon d-flex flex-shrink-0 align-items-center justify-content-center rounded-circle bg-white">
-                  <i class="fa-solid fa-leaf"></i>
-                </div>
-                <div>
-                  <h3 class="fs-5 fw-bold mb-1">Protect the Reefs</h3>
+              <div class="col-12 col-md-6 col-lg-3">
+                <article class="tip-card">
+                  <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+                  <h3 class="fs-5 fw-bold mb-2">Protect the Reefs</h3>
                   <p class="text-body-secondary mb-0">
                     Do not touch corals or feed fish, and take all your trash with you.
                   </p>
-                </div>
+                </article>
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <!-- Season -->
-      <div id="season" class="section">
-        <div class="container">
-          <div class="row">
-            <div class="col-12 col-lg-7">
-              <h2 class="section-title fw-bold">When to go</h2>
-              <p class="section-text text-body-secondary mt-2">
-                Palawan has a dry season and a wet season. Your month decides the weather, the crowds and the prices.
-              </p>
+        <!-- Season -->
+        <section id="season" class="section category-tint" aria-labelledby="seasonTitle">
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-lg-7">
+                <p class="eyebrow">Timing</p>
+                <h2 class="section-title fw-bold" id="seasonTitle">When to Go</h2>
+                <p class="section-text text-body-secondary mt-2">
+                  Palawan has a dry season and a wet season. Your month decides the weather, the crowds and the prices.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="row g-1" aria-label="Palawan seasons by month">
+                <div class="col-2 col-md-1"><div class="month month-cool py-3 rounded-3 fw-bold text-center" data-season="Cool and Dry">Jan</div></div>
+                <div class="col-2 col-md-1"><div class="month month-cool py-3 rounded-3 fw-bold text-center" data-season="Cool and Dry">Feb</div></div>
+                <div class="col-2 col-md-1"><div class="month month-hot py-3 rounded-3 fw-bold text-center" data-season="Hot and Clear">Mar</div></div>
+                <div class="col-2 col-md-1"><div class="month month-hot py-3 rounded-3 fw-bold text-center" data-season="Hot and Clear">Apr</div></div>
+                <div class="col-2 col-md-1"><div class="month month-hot py-3 rounded-3 fw-bold text-center" data-season="Hot and Clear">May</div></div>
+                <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Jun</div></div>
+                <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Jul</div></div>
+                <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Aug</div></div>
+                <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Sep</div></div>
+                <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Oct</div></div>
+                <div class="col-2 col-md-1"><div class="month month-cool py-3 rounded-3 fw-bold text-center" data-season="Cool and Dry">Nov</div></div>
+                <div class="col-2 col-md-1"><div class="month month-cool py-3 rounded-3 fw-bold text-center" data-season="Cool and Dry">Dec</div></div>
+              </div>
+              <p id="seasonNow" class="text-body-secondary fw-medium mt-3 mb-0"></p>
+            </div>
+
+            <div class="row mt-4 g-4">
+              <div class="col-12 col-md-4">
+                <h3 class="fs-5 fw-bold">
+                  <span class="season-dot month-cool d-inline-block rounded-circle me-2"></span>Nov to Feb: Cool and Dry
+                </h3>
+                <p class="text-body-secondary mb-0">
+                  Great for beaches and island hopping. This is the busiest time of year.
+                </p>
+              </div>
+              <div class="col-12 col-md-4">
+                <h3 class="fs-5 fw-bold">
+                  <span class="season-dot month-hot d-inline-block rounded-circle me-2"></span>Mar to May: Hot and Clear
+                </h3>
+                <p class="text-body-secondary mb-0">
+                  The calmest, clearest seas. Ideal for diving and lagoon tours.
+                </p>
+              </div>
+              <div class="col-12 col-md-4">
+                <h3 class="fs-5 fw-bold">
+                  <span class="season-dot month-rainy d-inline-block rounded-circle me-2"></span>Jun to Oct: Rainy Season
+                </h3>
+                <p class="text-body-secondary mb-0">
+                  Fewer crowds and lower prices, but boat trips may be canceled in rough weather.
+                </p>
+              </div>
             </div>
           </div>
-
-          <div class="mt-4">
-            <div class="row g-1" aria-label="Palawan seasons by month">
-              <div class="col-2 col-md-1"><div class="month month-cool py-3 rounded-3 fw-bold text-center" data-season="Cool and Dry">Jan</div></div>
-              <div class="col-2 col-md-1"><div class="month month-cool py-3 rounded-3 fw-bold text-center" data-season="Cool and Dry">Feb</div></div>
-              <div class="col-2 col-md-1"><div class="month month-hot py-3 rounded-3 fw-bold text-center" data-season="Hot and Clear">Mar</div></div>
-              <div class="col-2 col-md-1"><div class="month month-hot py-3 rounded-3 fw-bold text-center" data-season="Hot and Clear">Apr</div></div>
-              <div class="col-2 col-md-1"><div class="month month-hot py-3 rounded-3 fw-bold text-center" data-season="Hot and Clear">May</div></div>
-              <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Jun</div></div>
-              <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Jul</div></div>
-              <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Aug</div></div>
-              <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Sep</div></div>
-              <div class="col-2 col-md-1"><div class="month month-rainy py-3 rounded-3 fw-bold text-center" data-season="Rainy Season">Oct</div></div>
-              <div class="col-2 col-md-1"><div class="month month-cool py-3 rounded-3 fw-bold text-center" data-season="Cool and Dry">Nov</div></div>
-              <div class="col-2 col-md-1"><div class="month month-cool py-3 rounded-3 fw-bold text-center" data-season="Cool and Dry">Dec</div></div>
-            </div>
-            <p id="seasonNow" class="text-body-secondary fw-medium mt-3 mb-0"></p>
-          </div>
-
-          <div class="row mt-4 g-4">
-            <div class="col-12 col-md-4">
-              <h3 class="fs-5 fw-bold">
-                <span class="season-dot month-cool d-inline-block rounded-circle me-2"></span>Nov to Feb: Cool and Dry
-              </h3>
-              <p class="text-body-secondary mb-0">
-                Great for beaches and island hopping. This is the busiest time of year.
-              </p>
-            </div>
-            <div class="col-12 col-md-4">
-              <h3 class="fs-5 fw-bold">
-                <span class="season-dot month-hot d-inline-block rounded-circle me-2"></span>Mar to May: Hot and Clear
-              </h3>
-              <p class="text-body-secondary mb-0">
-                The calmest, clearest seas. Ideal for diving and lagoon tours.
-              </p>
-            </div>
-            <div class="col-12 col-md-4">
-              <h3 class="fs-5 fw-bold">
-                <span class="season-dot month-rainy d-inline-block rounded-circle me-2"></span>Jun to Oct: Rainy Season
-              </h3>
-              <p class="text-body-secondary mb-0">
-                Fewer crowds and lower prices, but boat trips may be canceled in rough weather.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+        </section>
+      </main>
 
       <!-- Footer -->
-      <div>
-        <footer class="footer border-top border-light border-opacity-10 text-white text-opacity-75">
-          <div class="container">
-            <div class="row py-5">
-              <div class="col-12 col-md-5 mb-4">
-                <a href="#home" class="fs-4 fw-bold text-white">WanderPalawan</a>
-                <p class="footer-text mt-2 mb-3">
-                  Your guide to the lagoons, reefs and limestone cliffs of the Philippines' last frontier.
-                </p>
-                <div class="d-flex gap-2">
-                  <a href="#" class="social-link d-flex align-items-center justify-content-center rounded-circle" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                  <a href="#" class="social-link d-flex align-items-center justify-content-center rounded-circle" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                  <a href="#" class="social-link d-flex align-items-center justify-content-center rounded-circle" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                </div>
-              </div>
-
-              <div class="col-6 col-md-3 mb-4">
-                <h2 class="fs-6 fw-bold text-white mb-3">Explore</h2>
-                <ul class="list-unstyled">
-                  <li class="mb-2"><a href="#home" class="footer-link">Home</a></li>
-                  <li class="mb-2"><a href="#spots" class="footer-link">Tourist Spots</a></li>
-                  <li class="mb-2"><a href="#tips" class="footer-link">Travel Tips</a></li>
-                  <li class="mb-2"><a href="#season" class="footer-link">When to Go</a></li>
-                </ul>
-              </div>
-
-              <div class="col-6 col-md-4 mb-4">
-                <h2 class="fs-6 fw-bold text-white mb-3">Top Destinations</h2>
-                <ul class="list-unstyled">
-                  <li class="mb-2">Puerto Princesa Underground River</li>
-                  <li class="mb-2">El Nido</li>
-                  <li class="mb-2">Coron</li>
-                  <li class="mb-2">Tubbataha Reef</li>
-                </ul>
+      <footer class="footer border-top border-light border-opacity-10 text-white text-opacity-75">
+        <div class="container">
+          <div class="row py-5">
+            <div class="col-12 col-md-5 mb-4">
+              <a href="#home" class="fs-4 fw-bold text-white">WanderPalawan</a>
+              <p class="footer-text mt-2 mb-3">
+                Your guide to the lagoons, reefs and limestone cliffs of the Philippines' last frontier.
+              </p>
+              <div class="d-flex gap-2">
+                <a href="#" class="social-link d-flex align-items-center justify-content-center rounded-circle" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="#" class="social-link d-flex align-items-center justify-content-center rounded-circle" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="#" class="social-link d-flex align-items-center justify-content-center rounded-circle" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
               </div>
             </div>
 
-            <div class="border-top border-light border-opacity-10 py-3 small text-center">
-              &copy; <span id="footerYear">2026</span> WanderPalawan. All rights reserved.
+            <nav class="col-6 col-md-3 mb-4" aria-label="Footer">
+              <h2 class="fs-6 fw-bold text-white mb-3">Explore</h2>
+              <ul class="list-unstyled">
+                <li class="mb-2"><a href="#home" class="footer-link">Home</a></li>
+                <li class="mb-2"><a href="#beaches" class="footer-link">Beaches and Lagoons</a></li>
+                <li class="mb-2"><a href="#parks" class="footer-link">Parks and Lakes</a></li>
+                <li class="mb-2"><a href="#adventure" class="footer-link">Adventure and Diving</a></li>
+                <li class="mb-2"><a href="#tips" class="footer-link">Travel Tips</a></li>
+                <li class="mb-2"><a href="#season" class="footer-link">When to Go</a></li>
+              </ul>
+            </nav>
+
+            <div class="col-6 col-md-4 mb-4">
+              <h2 class="fs-6 fw-bold text-white mb-3">Top Destinations</h2>
+              <ul class="list-unstyled">
+                <li class="mb-2">Puerto Princesa Underground River</li>
+                <li class="mb-2">El Nido</li>
+                <li class="mb-2">Coron</li>
+                <li class="mb-2">Tubbataha Reef</li>
+              </ul>
             </div>
           </div>
-        </footer>
-      </div>
+
+          <div class="border-top border-light border-opacity-10 py-3 small text-center">
+            &copy; <span id="footerYear">2026</span> WanderPalawan. All rights reserved.
+          </div>
+        </div>
+      </footer>
 
       <!-- Top -->
       <button
@@ -279,32 +317,54 @@
         type="button"
         aria-label="Back to top"
       >
-        <i class="fa-solid fa-arrow-up"></i>
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
       </button>
 
       <!-- Modal -->
       <div class="modal fade" id="spotModal" tabindex="-1" aria-labelledby="spotModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-          <div class="modal-content spot-modal overflow-hidden border-0">
-            <img
-              id="spotModalImg"
-              src=""
-              alt=""
-              class="spot-modal-img d-block w-100 object-fit-cover"
-              onerror="this.classList.add('d-none')"
-            />
-            <div class="modal-header align-items-start border-0 pb-0">
-              <div>
-                <p id="spotModalPlace" class="spot-place mb-1"></p>
-                <h3 class="modal-title fw-bold" id="spotModalTitle"></h3>
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content spot-modal border-0">
+            <button type="button" class="btn-close spot-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+            <div class="spot-modal-media">
+              <img
+                id="spotModalImg"
+                src=""
+                alt=""
+                class="spot-modal-img"
+                onerror="this.classList.add('d-none')"
+              />
+              <span class="spot-modal-badge" id="spotModalBadge"></span>
+            </div>
+
+            <div class="spot-modal-body">
+              <p class="spot-modal-category" id="spotModalCategory"></p>
+              <h3 class="spot-modal-title fw-bold" id="spotModalTitle"></h3>
+              <p class="spot-modal-place">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span id="spotModalPlace"></span>
+              </p>
+              <p class="spot-modal-text" id="spotModalText"></p>
+
+              <div class="spot-tip">
+                <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>
+                <div>
+                  <p class="spot-tip-label">Local tip</p>
+                  <p class="mb-0" id="spotModalTip"></p>
+                </div>
               </div>
-            </div>
-            <div class="modal-body text-body-secondary">
-              <p id="spotModalText"></p>
-              <p class="mb-0"><strong>Tip:</strong> <span id="spotModalTip"></span></p>
-            </div>
-            <div class="modal-footer border-0">
-              <button type="button" class="btn btn-main border-2 fw-bold rounded-pill" data-bs-dismiss="modal">Close</button>
+
+              <div class="spot-modal-nav">
+                <button type="button" class="btn-step" id="prevSpot">
+                  <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                  <span>Previous</span>
+                </button>
+                <span class="spot-modal-count" id="spotModalCount" aria-live="polite"></span>
+                <button type="button" class="btn-step" id="nextSpot">
+                  <span>Next</span>
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
