@@ -76,6 +76,10 @@ i {
     line-height: 1;
 }
 
+.bi::before {
+    vertical-align: 0;
+}
+
 ::selection {
     background: var(--accent-soft);
     color: var(--accent);
@@ -319,6 +323,14 @@ i {
     box-shadow: inset 0 1px 0 var(--border), inset 0 -1px 0 var(--border);
 }
 
+/* Skill tags */
+.skill-tag {
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 50rem;
+    color: var(--muted);
+}
+
 .small-action {
     display: inline-block;
     padding: 7px 14px;
@@ -355,6 +367,7 @@ i {
     color: var(--accent);
     font-size: var(--fs-xs);
     font-weight: 500;
+    line-height: 1;
     text-decoration: none;
     transition: color 0.15s;
 }
@@ -367,6 +380,7 @@ i {
 }
 
 .contact-link i {
+    display: flex;
     font-size: 11px;
 }
 

@@ -35,13 +35,13 @@ function displaySkills() {
     });
 
     html += `
-      <div class="row-item">
-        <div class="row gy-2">
-          <h3 class="skill-title col-md-4 text-body-secondary fw-medium mb-0">${skill.title}</h3>
-          <div class="col-md-8 d-flex flex-wrap row-gap-1 column-gap-3">${tags}</div>
-        </div>
-      </div>
-    `;
+  <div class="row-item">
+    <div class="row gy-2">
+      <h3 class="skill-title col-md-4 text-body-secondary fw-medium mb-0">${skill.title}</h3>
+      <div class="col-md-8 d-flex flex-wrap gap-2">${tags}</div>
+    </div>
+  </div>
+`;
   });
 
   skillsList.innerHTML = html;
