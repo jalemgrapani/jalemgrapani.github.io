@@ -28,20 +28,18 @@ function displaySkills() {
   let html = "";
 
   skills.forEach((skill) => {
-    let tags = "";
-
-    skill.tags.forEach((tag) => {
-      tags += `<span class="skill-tag font-monospace">${tag}</span>`;
-    });
+    const tags = skill.tags
+      .map((tag) => `<span class="skill-tag font-monospace border rounded-pill px-2 py-1 text-body-secondary">${tag}</span>`)
+      .join("");
 
     html += `
-  <div class="row-item">
-    <div class="row gy-2">
-      <h3 class="skill-title col-md-4 text-body-secondary fw-medium mb-0">${skill.title}</h3>
-      <div class="col-md-8 d-flex flex-wrap gap-2">${tags}</div>
-    </div>
-  </div>
-`;
+      <div class="row-item">
+        <div class="row gy-2">
+          <h3 class="skill-title col-md-4 text-body-secondary fw-medium mb-0">${skill.title}</h3>
+          <div class="col-md-8 d-flex flex-wrap gap-2">${tags}</div>
+        </div>
+      </div>
+    `;
   });
 
   skillsList.innerHTML = html;

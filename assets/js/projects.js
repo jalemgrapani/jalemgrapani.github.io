@@ -84,13 +84,9 @@ function shortenText(text, max) {
 }
 
 function createTags(tech) {
-  let tags = "";
-
-  tech.forEach((item) => {
-    tags += `<span class="skill-tag font-monospace">${item}</span>`;
-  });
-
-  return tags;
+  return tech
+    .map((item) => `<span class="skill-tag font-monospace border rounded-pill px-2 py-1 text-body-secondary">${item}</span>`)
+    .join("");
 }
 
 function createLink(url, icon, label) {
