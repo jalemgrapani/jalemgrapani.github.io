@@ -43,6 +43,21 @@ switch ($page) {
     exit;
 }
 
+// Sidebar
+$brandLinks = [
+  "tissot" => "Tissot",
+  "coach" => "Coach",
+  "alpina" => "Alpina"
+];
+
+$infoLinks = [
+  "outlet" => "Outlet",
+  "stores" => "Our Stores",
+  "about" => "About Us",
+  "contact" => "Contact Us",
+  "cart" => "Shopping Cart"
+];
+
 ?>
 
 <!doctype html>
@@ -68,7 +83,6 @@ switch ($page) {
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/products.css">
-  <link rel="stylesheet" href="assets/css/footer.css">
   <?php if ($page == "outlet") { ?>
     <link rel="stylesheet" href="assets/css/outlet.css">
   <?php } ?>
@@ -87,89 +101,75 @@ switch ($page) {
 </head>
 
 <body>
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg site-nav sticky-top" aria-label="Main navigation">
-    <a class="navbar-brand d-flex align-items-center" href="?page=outlet">
-      <img src="assets/img/J.svg" alt="JWatch Store logo" class="brand-logo me-2">
-      <div class="brand-name d-none d-sm-block">JWatch Store</div>
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="navbar-toggler-icon"></div>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <div class="navbar-nav ms-auto">
-        <div class="nav-item ms-lg-1">
-          <a class="nav-link <?php if ($page == "outlet") {
-            echo "active";
-          } ?>" href="?page=outlet">Outlet</a>
-        </div>
-        <div class="nav-item ms-lg-1">
-          <a class="nav-link <?php if ($page == "stores") {
-            echo "active";
-          } ?>" href="?page=stores">Our Stores</a>
-        </div>
-        <div class="nav-item ms-lg-1">
-          <a class="nav-link <?php if ($page == "about") {
-            echo "active";
-          } ?>" href="?page=about">About Us</a>
-        </div>
-        <div class="nav-item ms-lg-1">
-          <a class="nav-link <?php if ($page == "contact") {
-            echo "active";
-          } ?>" href="?page=contact">Contact Us</a>
-        </div>
-        <div class="nav-item ms-lg-1">
-          <a class="nav-link <?php if ($page == "cart") {
-            echo "active";
-          } ?>" href="?page=cart">
-            <i class="fa-solid fa-cart-shopping"></i> Cart
-            <div id="cartCount" class="badge cart-badge">0</div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Content -->
   <div class="container-fluid page-wrap">
-    <nav class="brand-strip d-lg-none" aria-label="Shop by brand">
-      <a href="?page=tissot" class="brand-link <?php if ($page == "tissot") {
-        echo "active";
-      } ?>">Tissot</a>
-      <a href="?page=coach" class="brand-link <?php if ($page == "coach") {
-        echo "active";
-      } ?>">Coach</a>
-      <a href="?page=alpina" class="brand-link <?php if ($page == "alpina") {
-        echo "active";
-      } ?>">Alpina</a>
-    </nav>
-
     <div class="row g-0 page-row">
+
       <!-- Sidebar -->
-      <aside class="col-lg-3 col-xl-2 d-none d-lg-block sidebar-col">
-        <div class="shop-brands-card">
-          <div class="shop-brands-title">Shop by Brand</div>
-          <a href="?page=tissot" class="shop-brand-link">
-            <div class="shopBrand <?php if ($page == "tissot") {
-              echo "active";
-            } ?>">Tissot</div>
-          </a>
-          <a href="?page=coach" class="shop-brand-link">
-            <div class="shopBrand <?php if ($page == "coach") {
-              echo "active";
-            } ?>">Coach</div>
-          </a>
-          <a href="?page=alpina" class="shop-brand-link">
-            <div class="shopBrand <?php if ($page == "alpina") {
-              echo "active";
-            } ?>">Alpina</div>
-          </a>
+      <aside class="col-lg-3 col-xl-2 sidebar-col">
+        <div class="sidebar-sticky">
+          <div class="offcanvas-lg offcanvas-start sidebar-panel" tabindex="-1" id="sidebarMenu"
+            aria-labelledby="sidebarTitle">
+            <div class="offcanvas-header d-lg-none">
+              <span class="visually-hidden" id="sidebarTitle">Menu</span>
+              <button type="button" class="btn-close ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"
+                aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body">
+            <div class="shop-brands-card">
+
+              <!-- Logo -->
+              <a href="?page=outlet" class="sidebar-brand">
+                <img src="assets/img/J.svg" alt="JWatch Store logo" class="brand-logo">
+                <span class="brand-name">JWatch Store</span>
+              </a>
+
+              <!-- Information -->
+              <div class="sidebar-group">
+                <div class="shop-brands-title">Information</div>
+                <?php foreach ($infoLinks as $key => $label) { ?>
+                  <a href="?page=<?php echo $key; ?>" class="shop-brand-link">
+                    <div class="shopBrand d-flex align-items-center justify-content-between <?php if ($page == $key) { echo "active"; } ?>">
+                      <span><?php echo $label; ?></span>
+                      <?php if ($key == "cart") { ?>
+                        <span id="cartCount" class="badge cart-badge">0</span>
+                      <?php } ?>
+                    </div>
+                  </a>
+                <?php } ?>
+              </div>
+
+              <!-- Brands -->
+              <div class="sidebar-group">
+                <div class="shop-brands-title">Shop by Brand</div>
+                <?php foreach ($brandLinks as $key => $label) { ?>
+                  <a href="?page=<?php echo $key; ?>" class="shop-brand-link">
+                    <div class="shopBrand <?php if ($page == $key) { echo "active"; } ?>"><?php echo $label; ?></div>
+                  </a>
+                <?php } ?>
+              </div>
+
+            </div>
+            </div>
+          </div>
         </div>
       </aside>
 
       <!-- Main -->
       <main class="col-12 col-lg-9 col-xl-10 main-col">
+
+        <!-- Mobile menu -->
+        <div class="mobile-bar d-lg-none">
+          <a href="?page=outlet" class="sidebar-brand">
+            <img src="assets/img/J.svg" alt="JWatch Store logo" class="brand-logo">
+            <span class="brand-name">JWatch Store</span>
+          </a>
+          <button class="btn mobile-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"
+            aria-controls="sidebarMenu" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
         <div class="content-card">
           <?php if ($folder == "shared") { ?>
             <h1 class="titles"><?php echo strtoupper($page); ?></h1>
@@ -178,11 +178,9 @@ switch ($page) {
           <?php include($folder . "/" . $page . ".php"); ?>
         </div>
       </main>
+
     </div>
   </div>
-
-  <!-- Footer -->
-  <?php include("shared/footer.php"); ?>
 
   <!-- Modal -->
   <div class="modal fade" id="addedModal" tabindex="-1" aria-labelledby="addedModalLabel" aria-hidden="true">

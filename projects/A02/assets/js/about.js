@@ -1,5 +1,5 @@
 // Data
-var brands = [
+const brands = [
     { img: "alpinaaa.png", name: "Alpina" },
     { img: "tommyy.png", name: "Tommy Hilfiger" },
     { img: "calvinn.png", name: "Calvin Klein" },
@@ -8,19 +8,12 @@ var brands = [
 ];
 
 // Variables
-var container = document.getElementById("brandCardContainer");
-var content = "";
+const container = document.getElementById("brandList");
 
 // Display
-brands.forEach(brand => {
-    content += `
-        <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex justify-content-center">
-            <div class="cardBrand text-center w-100">
-                <img src="../assets/img/` + brand.img + `" class="watchImage" alt="` + brand.name + `">
-                <h4 class="brand">` + brand.name + `</h4>
-            </div>
-        </div>
-    `;
-});
-
-container.innerHTML = content;
+container.innerHTML = brands.map(brand => `
+    <div class="brand-tile">
+        <img src="../assets/img/${brand.img}" alt="" loading="lazy">
+        <span>${brand.name}</span>
+    </div>
+`).join("");

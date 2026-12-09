@@ -1,101 +1,168 @@
 // Data
-var watches = [
-    { img: "tommy1.png", title: "Tommy Hilfiger 1710701 Men's Ionic Plated Gold Zinc Alloy Watch", oldPrice: 14200, price: 11400 },
-    { img: "tommy2.png", title: "Tommy Hilfiger 1710682 Men's Stainless Steel and dark Dial Watch", oldPrice: 14200, price: 11400 },
-    { img: "tommy3.png", title: "Tommy Hilfiger 1710702 Men's Ionic Plated Gold Zinc Alloy Watch", oldPrice: 12500, price: 9400 },
-    { img: "tommy4.png", title: "Tommy Hilfiger 1710686 Men's Stainless Steel and Green Dial Watch", oldPrice: 14200, price: 11400 },
-    { img: "tommy5.png", title: "Tommy Hilfiger 1792192 Men's Two Tone Stainless Steel Watch", oldPrice: 10900, price: 8700 },
-    { img: "tommy6.png", title: "Tommy Hilfiger 1710700 Men's Two Tone Zinc Alloy Watch", oldPrice: 14200, price: 11400 }
+const watches = [
+    { id: "1710690", img: "watch2.1.png", title: "Tommy Hilfiger 1710690 Men's Ionic Plated Black Steel & Black Silicone Watch", oldPrice: null, price: 14700 },
+    { id: "1710701", img: "tommy1.png", title: "Tommy Hilfiger 1710701 Men's Ionic Plated Gold Zinc Alloy Watch", oldPrice: 14200, price: 11400 },
+    { id: "1710682", img: "tommy2.png", title: "Tommy Hilfiger 1710682 Men's Stainless Steel and dark Dial Watch", oldPrice: 14200, price: 11400 },
+    { id: "1710702", img: "tommy3.png", title: "Tommy Hilfiger 1710702 Men's Ionic Plated Gold Zinc Alloy Watch", oldPrice: 12500, price: 9400 },
+    { id: "1710686", img: "tommy4.png", title: "Tommy Hilfiger 1710686 Men's Stainless Steel and Green Dial Watch", oldPrice: 14200, price: 11400 },
+    { id: "1792192", img: "tommy5.png", title: "Tommy Hilfiger 1792192 Men's Two Tone Stainless Steel Watch", oldPrice: 10900, price: 8700 },
+    { id: "1710700", img: "tommy6.png", title: "Tommy Hilfiger 1710700 Men's Two Tone Zinc Alloy Watch", oldPrice: 14200, price: 11400 }
 ];
 
 // Variables
-var container = document.getElementById("outletCardContainer");
-var count = document.getElementById("resultCount");
-var sortSelect = document.getElementById("sortSelect");
-var buttons = document.querySelectorAll(".filter-button");
-var currentFilter = "all";
+const container = document.getElementById("outletList");
+const count = document.getElementById("resultCount");
+const buttons = document.querySelectorAll(".chip");
+const sortButton = document.getElementById("sortButton");
+const sortList = document.getElementById("sortList");
+const sortValue = document.getElementById("sortValue");
+const options = Array.from(document.querySelectorAll(".sort-option"));
+let currentFilter = "all";
+let currentSort = "saving";
 
 // Functions
 function formatPrice(price) {
-    return "₱" + price.toLocaleString("en-US") + ".00";
+    return `₱${price.toLocaleString("en-US")}.00`;
+}
+
+function watchCard(watch) {
+    const saving = watch.oldPrice ? watch.oldPrice - watch.price : 0;
+    const percent = watch.oldPrice ? Math.round((saving / watch.oldPrice) * 100) : 0;
+
+    return `
+        <li>
+            <a class="product-card" href="preview.html?id=${watch.id}">
+                <div class="product-media">
+                    ${saving ? `<span class="badge-sale">−${percent}%</span>` : ""}
+                    <img src="../assets/img/${watch.img}" alt="" loading="lazy">
+                </div>
+                <div class="product-body">
+                    <h3 class="product-name">${watch.title}</h3>
+                    <p class="price-row">
+                        <span class="price-now">${formatPrice(watch.price)}</span>
+                        ${saving ? `<s class="price-was">${formatPrice(watch.oldPrice)}</s>` : ""}
+                    </p>
+                    ${saving ? `<p class="price-saving">You save ${formatPrice(saving)}</p>` : ""}
+                    <span class="product-link">View details <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+            </a>
+        </li>
+    `;
+}
+
+function savingOf(watch) {
+    return watch.oldPrice ? watch.oldPrice - watch.price : 0;
+}
+
+function filterWatches() {
+    return watches.filter(watch => {
+        if (currentFilter === "under") return watch.price < 10000;
+        if (currentFilter === "over") return watch.price >= 10000;
+        return true;
+    });
 }
 
 function sortWatches(items) {
-    var mode = sortSelect.value;
-
-    if (mode === "low") {
-        items.sort((a, b) => a.price - b.price);
-    } else if (mode === "high") {
-        items.sort((a, b) => b.price - a.price);
-    } else {
-        items.sort((a, b) => (b.oldPrice - b.price) - (a.oldPrice - a.price));
-    }
+    items.sort((a, b) => {
+        if (currentSort === "low") return a.price - b.price;
+        if (currentSort === "high") return b.price - a.price;
+        return savingOf(b) - savingOf(a);
+    });
 }
 
-function showWatches(filter) {
-    var items = [];
-    var content = "";
-
-    watches.forEach(watch => {
-        if (filter === "under" && watch.price >= 10000) {
-            return;
-        }
-
-        if (filter === "over" && watch.price < 10000) {
-            return;
-        }
-
-        items.push(watch);
-    });
+function showWatches() {
+    const items = filterWatches();
 
     sortWatches(items);
+    container.innerHTML = items.map(watchCard).join("");
+    count.textContent = `Showing ${items.length} of ${watches.length} watches`;
+}
 
-    items.forEach(item => {
-        var saving = item.oldPrice - item.price;
-        var percent = Math.round((saving / item.oldPrice) * 100);
+// Sort dropdown
+function openMenu() {
+    const selected = options.find(option => option.getAttribute("aria-selected") === "true");
 
-        content += `
-            <li class="product row g-0 align-items-center py-3">
-                <div class="col-4 col-md-3 p-2">
-                    <img src="../assets/img/` + item.img + `" class="product-image img-fluid" alt="` + item.title + `">
-                </div>
-                <div class="col-8 col-md-5 ps-3 ps-md-4">
-                    <h3 class="product-name mb-0">` + item.title + `</h3>
-                </div>
-                <div class="col-12 col-md-4 mt-3 mt-md-0 d-flex flex-md-column justify-content-between align-items-center align-items-md-end gap-3">
-                    <div class="text-md-end">
-                        <p class="price-was mb-0">` + formatPrice(item.oldPrice) + `</p>
-                        <p class="price-now mb-0">` + formatPrice(item.price) + `</p>
-                        <p class="price-saving mb-0">Save ` + formatPrice(saving) + ` (` + percent + `% off)</p>
-                    </div>
-                    <a href="preview.html" class="details-button">View details</a>
-                </div>
-            </li>
-        `;
-    });
+    sortList.classList.add("is-open");
+    sortButton.setAttribute("aria-expanded", "true");
+    selected.focus();
+}
 
-    container.innerHTML = content;
-    count.textContent = items.length + " of " + watches.length + " watches";
+function closeMenu(returnFocus) {
+    sortList.classList.remove("is-open");
+    sortButton.setAttribute("aria-expanded", "false");
+
+    if (returnFocus) sortButton.focus();
+}
+
+function chooseOption(option) {
+    options.forEach(other => other.setAttribute("aria-selected", String(other === option)));
+    currentSort = option.dataset.value;
+    sortValue.textContent = option.textContent.trim();
+    closeMenu(true);
+    showWatches();
+}
+
+function moveFocus(step) {
+    const index = options.indexOf(document.activeElement);
+    const next = (index + step + options.length) % options.length;
+
+    options[next].focus();
 }
 
 // Events
 buttons.forEach(button => {
     button.addEventListener("click", () => {
-        buttons.forEach(otherButton => {
-            otherButton.classList.remove("active");
-            otherButton.setAttribute("aria-pressed", "false");
-        });
-
-        button.classList.add("active");
+        buttons.forEach(other => other.setAttribute("aria-pressed", "false"));
         button.setAttribute("aria-pressed", "true");
-
-        currentFilter = button.getAttribute("data-filter");
-        showWatches(currentFilter);
+        currentFilter = button.dataset.filter;
+        showWatches();
     });
 });
 
-sortSelect.addEventListener("change", () => {
-    showWatches(currentFilter);
+sortButton.addEventListener("click", () => {
+    if (sortList.classList.contains("is-open")) {
+        closeMenu(false);
+    } else {
+        openMenu();
+    }
 });
 
-showWatches("all");
+sortButton.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        openMenu();
+    }
+});
+
+options.forEach(option => {
+    option.addEventListener("click", () => chooseOption(option));
+});
+
+sortList.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown") {
+        event.preventDefault();
+        moveFocus(1);
+    } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        moveFocus(-1);
+    } else if (event.key === "Home") {
+        event.preventDefault();
+        options[0].focus();
+    } else if (event.key === "End") {
+        event.preventDefault();
+        options[options.length - 1].focus();
+    } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        chooseOption(document.activeElement);
+    } else if (event.key === "Escape") {
+        closeMenu(true);
+    } else if (event.key === "Tab") {
+        closeMenu(false);
+    }
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".sort")) closeMenu(false);
+});
+
+showWatches();

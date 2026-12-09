@@ -1,154 +1,107 @@
-/* Variables */
-
-:root {
-    --ink: hsl(217, 62%, 12%);
-    --red: hsl(350, 85%, 38%);
-    --white: hsl(0, 0%, 100%);
-    --footer-text: hsl(214, 24%, 83%);
-    --footer-muted: hsl(212, 23%, 69%);
-    --footer-line: hsla(0, 0%, 100%, 0.16);
-    --footer-tint: hsla(0, 0%, 100%, 0.1);
-    --footer-gutter: clamp(1rem, 4vw, 4rem);
-
-    --font-heading: "Montserrat", "Segoe UI", system-ui, sans-serif;
-    --font-body: "Lato", "Segoe UI", system-ui, sans-serif;
-}
-
 /* Footer */
 
 .site-footer {
-    margin-top: auto;
     background: var(--ink);
-    border-top: 3px solid var(--red);
-    color: var(--footer-text);
-    font-family: var(--font-body);
+    border-top: 3px solid var(--brass);
+    color: var(--on-ink-muted);
+    font-size: 0.95rem;
 }
 
-.site-footer .page-gutter {
-    padding-left: var(--footer-gutter);
-    padding-right: var(--footer-gutter);
+.footer-grid {
+    display: grid;
+    grid-template-columns: 5fr 3fr 4fr;
+    gap: 2.5rem;
+    padding-block: 4rem;
 }
-
-.site-footer a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.site-footer a:hover {
-    color: var(--white);
-}
-
-.site-footer a:focus-visible {
-    outline: 2px solid var(--white);
-    outline-offset: 3px;
-}
-
-.footer-bottom {
-    padding: 1.1rem 0;
-    border-top: 1px solid var(--footer-line);
-    color: var(--footer-muted);
-    font-size: 0.875rem;
-}
-
-/* Brand */
 
 .footer-brand {
     display: inline-block;
-    color: var(--white);
+    color: var(--on-ink);
     font-family: var(--font-heading);
-    font-size: 1.3rem;
-    font-weight: 800;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .footer-text {
     max-width: 36ch;
     margin: 0.75rem 0 1.25rem;
-    color: var(--footer-muted);
-    line-height: 1.6;
+    line-height: 1.7;
 }
-
-/* Links */
 
 .footer-title {
     margin-bottom: 1rem;
-    color: var(--white);
-    font-family: var(--font-heading);
-    font-size: 0.95rem;
-    font-weight: 700;
+    color: var(--on-ink);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
 .footer-links {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.35rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.footer-links a.active {
-    border-bottom: 2px solid var(--red);
-    color: var(--white);
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    text-decoration: none;
 }
 
-/* Social */
+.footer-links a:hover {
+    color: var(--on-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
 
 .footer-social {
     display: flex;
-    gap: 10px;
+    gap: 0.6rem;
 }
 
 .footer-social a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: var(--footer-tint);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-on-ink);
     border-radius: 50%;
-    color: var(--white);
-    transition: background 0.3s ease;
+    color: var(--on-ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .footer-social a:hover {
-    background: var(--red);
+    background: var(--brass);
+    border-color: var(--brass);
+    color: var(--ink);
 }
 
-/* Compact */
+.site-footer :focus-visible {
+    outline-color: var(--brass);
+}
 
-.site-footer-compact {
-    flex-shrink: 0;
-    padding: 0.65rem 0;
+.footer-bottom {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line-on-ink);
     font-size: 0.85rem;
-}
-
-.site-footer-compact .footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    text-align: center;
 }
 
 /* Responsive */
 
-@media (max-width: 767.98px) {
-    .footer-text {
-        max-width: none;
+@media (max-width: 991.98px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
     }
 
-    .footer-bottom {
-        padding: 1rem 0;
-        font-size: 0.8rem;
-    }
-}
-
-@media (max-height: 500px) {
-    .site-footer-compact {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .footer-social a {
-        transition: none;
+    .footer-grid > :first-child {
+        grid-column: 1 / -1;
     }
 }

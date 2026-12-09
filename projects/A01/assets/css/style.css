@@ -18,17 +18,11 @@
     --tint-soft: hsla(0, 0%, 100%, 0.07);
     --shadow: hsla(222, 47%, 11%, 0.1);
 
-    --nav-h: 3.75rem;
-
     --font-display: "Bricolage Grotesque", Georgia, serif;
     --font-body: "Hanken Grotesk", system-ui, sans-serif;
 }
 
 /* Base */
-
-html {
-    scroll-padding-top: var(--nav-h);
-}
 
 body {
     font-family: var(--font-body);
@@ -48,19 +42,46 @@ a:focus-visible,
     outline-offset: 2px;
 }
 
-/* Navigation */
+/* Layout */
 
-.site-nav {
-    --bs-navbar-color: var(--muted);
-    --bs-navbar-hover-color: var(--dial);
-    --bs-navbar-active-color: var(--dial);
-    position: sticky;
-    top: 0;
-    z-index: 5;
+.page-wrap {
+    padding: 0;
+    overflow-x: clip;
+}
+
+.sidebar-col {
     background: var(--white);
-    border-bottom: 1px solid var(--brushed);
-    padding: 0.5rem 1rem;
-    min-height: var(--nav-h);
+    border-right: 1px solid var(--brushed);
+}
+
+.main-col {
+    min-width: 0;
+    padding: 1.25rem 1rem;
+}
+
+.content-card {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* Sidebar */
+
+.sidebar-panel {
+    --bs-offcanvas-width: 280px;
+}
+
+.shop-brands-card {
+    width: 100%;
+    padding: 1.5rem 1.25rem;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding: 0 1rem;
+    text-decoration: none;
 }
 
 .brand-logo {
@@ -76,109 +97,10 @@ a:focus-visible,
     color: var(--dial);
 }
 
-.navbar-toggler {
-    border: 0;
-}
-
-.navbar-toggler:focus {
-    box-shadow: none;
-}
-
-.navbar-toggler-icon {
-    position: relative;
-    display: block;
-    width: 24px;
-    height: 2px;
-    margin: 8px 0;
-    background-image: none;
-    background-color: var(--dial);
-    border-radius: 1px;
-    transition: background-color 0.2s ease;
-}
-
-.navbar-toggler-icon::before,
-.navbar-toggler-icon::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: var(--dial);
-    border-radius: 1px;
-    transition: transform 0.2s ease;
-}
-
-.navbar-toggler-icon::before {
-    top: -8px;
-}
-
-.navbar-toggler-icon::after {
-    top: 8px;
-}
-
-/* Open state: becomes an X */
-
-.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
-    background-color: transparent;
-}
-
-.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
-    transform: translateY(8px) rotate(45deg);
-}
-
-.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
-    transform: translateY(-8px) rotate(-45deg);
-}
-
-.nav-link {
-    padding: 0.5rem 0.85rem;
-    font-weight: 500;
-    border-radius: 8px;
-}
-
-.nav-link:hover {
-    background: var(--steel-mist);
-}
-
-.nav-link.active {
-    font-weight: 600;
-    text-decoration: underline var(--hand) 2px;
-    text-underline-offset: 0.5rem;
-}
-
-.cart-badge {
-    background: var(--hand);
-    color: var(--white);
-    border-radius: 999px;
-}
-
-/* Layout */
-
-.page-wrap {
-    padding: 1.25rem 1rem;
-    overflow-x: clip;
-}
-
-.sidebar-col {
-    background: var(--white);
-    border-right: 1px solid var(--brushed);
-}
-
-.main-col {
-    min-width: 0;
-}
-
-.content-card {
-    max-width: 1240px;
-    margin: 0 auto;
-}
-
-/* Sidebar */
-
-.shop-brands-card {
-    position: sticky;
-    top: var(--nav-h);
-    padding: 2rem 1.25rem;
+.sidebar-group + .sidebar-group {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--brushed);
 }
 
 .shop-brands-title {
@@ -213,44 +135,35 @@ a:focus-visible,
     background: var(--dial);
 }
 
-/* Strip */
+.cart-badge {
+    background: var(--hand);
+    color: var(--white);
+    border-radius: 999px;
+}
 
-.brand-strip {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 5;
+/* Mobile */
+
+.mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -1.25rem -1rem 1.25rem;
+    padding: 0.5rem 1rem;
     background: var(--white);
-    border-top: 1px solid var(--brushed);
-    box-shadow: 0 -4px 16px var(--shadow);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-bottom: 1px solid var(--brushed);
 }
 
-.brand-link {
-    flex: 1;
-    padding: 0.85rem 0.5rem;
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 1.1;
-    text-align: center;
-    text-decoration: none;
-    color: var(--muted);
+.mobile-bar .sidebar-brand {
+    margin-bottom: 0;
+    padding: 0;
 }
 
-.brand-link:hover {
+.mobile-toggle {
+    font-size: 1.25rem;
     color: var(--dial);
-}
-
-.brand-link.active {
-    color: var(--dial);
-    box-shadow: inset 0 3px 0 var(--hand);
-}
-
-.brand-link:focus-visible {
-    outline-offset: -2px;
 }
 
 /* Content */
@@ -539,57 +452,19 @@ a:focus-visible,
 }
 
 @media (min-width: 992px) {
-    :root {
-        --nav-h: 4.25rem;
-    }
-
-    .site-nav {
-        height: var(--nav-h);
-        padding: 0 2rem;
-    }
-
-    .brand-logo {
-        width: 40px;
-        height: 40px;
-    }
-
-    .page-wrap {
-        padding: 0;
-    }
-
     .page-row {
-        min-height: calc(100vh - var(--nav-h));
+        min-height: 100vh;
     }
 
     .main-col {
         padding: clamp(1.5rem, 3.5vw, 3.5rem);
     }
-}
 
-@media (max-width: 991.98px) {
-    .navbar-collapse {
-        position: absolute;
-        top: 100%;
-        right: 12px;
-        z-index: 5;
-        width: fit-content;
-        margin-top: 8px;
-        padding: 8px 16px;
-        background: var(--white);
-        border: 1px solid var(--brushed);
-        border-radius: 16px;
-        box-shadow: 0 12px 24px var(--shadow);
-    }
-
-    .navbar-nav {
-        align-items: flex-end;
-    }
-
-    .nav-link {
-        white-space: nowrap;
-        text-align: right;
-        padding-left: 0;
-        padding-right: 0;
+    .sidebar-sticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
     }
 }
 
@@ -603,9 +478,6 @@ a:focus-visible,
 
 @media (prefers-reduced-motion: reduce) {
 
-    .navbar-toggler-icon,
-    .navbar-toggler-icon::before,
-    .navbar-toggler-icon::after,
     .product-img,
     .collection-img,
     .about-card,
