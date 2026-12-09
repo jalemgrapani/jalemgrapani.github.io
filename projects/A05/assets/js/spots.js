@@ -1,81 +1,61 @@
 // Variables
-var grids = document.querySelectorAll(".spot-grid");
-var spotTotal = document.getElementById("spotTotal");
-var spotModalElement = document.getElementById("spotModal");
-var spotModal = new bootstrap.Modal(spotModalElement);
-var modalImg = document.getElementById("spotModalImg");
-var modalBadge = document.getElementById("spotModalBadge");
-var modalCategory = document.getElementById("spotModalCategory");
-var modalPlace = document.getElementById("spotModalPlace");
-var modalTitle = document.getElementById("spotModalTitle");
-var modalText = document.getElementById("spotModalText");
-var modalTip = document.getElementById("spotModalTip");
-var modalCount = document.getElementById("spotModalCount");
-var prevSpot = document.getElementById("prevSpot");
-var nextSpot = document.getElementById("nextSpot");
-var modalList = [];
-var modalPosition = 0;
+const grids = document.querySelectorAll(".spot-grid");
+const spotTotal = document.getElementById("spotTotal");
+const spotModalElement = document.getElementById("spotModal");
+const spotModal = new bootstrap.Modal(spotModalElement);
+const modalImg = document.getElementById("spotModalImg");
+const modalBadge = document.getElementById("spotModalBadge");
+const modalCategory = document.getElementById("spotModalCategory");
+const modalPlace = document.getElementById("spotModalPlace");
+const modalTitle = document.getElementById("spotModalTitle");
+const modalText = document.getElementById("spotModalText");
+const modalTip = document.getElementById("spotModalTip");
+const modalCount = document.getElementById("spotModalCount");
+const prevSpot = document.getElementById("prevSpot");
+const nextSpot = document.getElementById("nextSpot");
+let modalList = [];
+let modalPosition = 0;
 
 // Functions
 function getSpots(category) {
-  return spots.filter(function (spot) {
-    return spot.category === category;
-  });
+  return spots.filter((spot) => spot.category === category);
+}
+
+function hideImage(event) {
+  event.target.classList.add("d-none");
 }
 
 function displayGrid(grid) {
-  var category = grid.dataset.category;
-  var items = getSpots(category);
-  var counter = document.getElementById(grid.dataset.count);
-  var hasFeature = items.length % 4 === 3;
-  var content = "";
+  const { category, count } = grid.dataset;
+  const items = getSpots(category);
+  const hasFeature = items.length % 4 === 3;
+  let content = "";
 
-  items.forEach(function (spot, position) {
-    var itemClass = "spot-item";
+  items.forEach((spot, position) => {
+    const itemClass = hasFeature && position === 0 ? "spot-item spot-feature" : "spot-item";
 
-    if (hasFeature && position === 0) {
-      itemClass += " spot-feature";
-    }
-
-    content +=
-      `
-            <li class="` +
-      itemClass +
-      `">
-                <button class="spot-card" type="button" data-category="` +
-      category +
-      `" data-position="` +
-      position +
-      `">
-                    <img src="` +
-      spot.image +
-      `" class="spot-img" alt="" loading="lazy" onerror="this.classList.add('d-none')">
-                    <span class="spot-badge">` +
-      spot.badge +
-      `</span>
-                    <span class="spot-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                    <span class="spot-info">
-                        <span class="spot-place">` +
-      spot.place +
-      `</span>
-                        <span class="spot-title">` +
-      spot.name +
-      `</span>
-                        <span class="spot-summary">` +
-      spot.text +
-      `</span>
-                    </span>
-                </button>
-            </li>
-        `;
+    content += `
+      <li class="${itemClass}">
+        <button class="spot-card position-relative d-block w-100 h-100 p-0 overflow-hidden border-0 rounded-4 text-white text-start" type="button" data-category="${category}" data-position="${position}">
+          <img src="${spot.image}" class="spot-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover" alt="" loading="lazy">
+          <span class="spot-badge position-absolute top-0 start-0 m-3 bg-white rounded-pill fw-semibold">${spot.badge}</span>
+          <span class="spot-open position-absolute d-flex align-items-center justify-content-center rounded-circle" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          <span class="spot-info position-absolute bottom-0 start-0 end-0">
+            <span class="spot-place d-block fw-semibold">${spot.place}</span>
+            <span class="spot-title d-block fw-semibold">${spot.name}</span>
+            <span class="spot-summary">${spot.text}</span>
+          </span>
+        </button>
+      </li>
+    `;
   });
 
   grid.innerHTML = content;
-  counter.textContent = items.length + " spots";
+  document.getElementById(count).textContent = `${items.length} spots`;
 }
 
 function fillModal() {
-  var spot = modalList[modalPosition];
+  const spot = modalList[modalPosition];
 
   modalImg.classList.remove("d-none");
   modalImg.src = spot.image;
@@ -85,7 +65,7 @@ function fillModal() {
   modalTitle.textContent = spot.name;
   modalText.textContent = spot.text;
   modalTip.textContent = spot.tip;
-  modalCount.textContent = modalPosition + 1 + " of " + modalList.length;
+  modalCount.textContent = `${modalPosition + 1} of ${modalList.length}`;
 }
 
 function showModal(category, position) {
@@ -96,13 +76,12 @@ function showModal(category, position) {
 }
 
 function stepModal(direction) {
-  modalPosition =
-    (modalPosition + direction + modalList.length) % modalList.length;
+  modalPosition = (modalPosition + direction + modalList.length) % modalList.length;
   fillModal();
 }
 
 function openCard(event) {
-  var card = event.target.closest(".spot-card");
+  const card = event.target.closest(".spot-card");
 
   if (card) {
     showModal(card.dataset.category, Number(card.dataset.position));
@@ -118,18 +97,14 @@ function handleKeys(event) {
 }
 
 // Events
-grids.forEach(function (grid) {
+grids.forEach((grid) => {
   grid.addEventListener("click", openCard);
+  grid.addEventListener("error", hideImage, true);
 });
 
-prevSpot.addEventListener("click", function () {
-  stepModal(-1);
-});
-
-nextSpot.addEventListener("click", function () {
-  stepModal(1);
-});
-
+modalImg.addEventListener("error", hideImage);
+prevSpot.addEventListener("click", () => stepModal(-1));
+nextSpot.addEventListener("click", () => stepModal(1));
 spotModalElement.addEventListener("keydown", handleKeys);
 
 // Start

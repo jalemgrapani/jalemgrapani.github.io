@@ -1,42 +1,31 @@
 // Variables
-var navbar = document.getElementById("navbar");
-var menu = document.getElementById("menu");
-var navLinks = document.querySelectorAll(".navbar .nav-link");
-var navSections = [];
-var backToTop = document.getElementById("backToTop");
+const navbar = document.getElementById("navbar");
+const menu = document.getElementById("menu");
+const navLinks = document.querySelectorAll(".navbar .nav-link");
+const backToTop = document.getElementById("backToTop");
+const navSections = [...navLinks].map((link) =>
+  document.querySelector(link.getAttribute("href")),
+);
 
 // Functions
 function setActiveLink() {
-  var position = window.scrollY + 120;
-  var current = 0;
+  const position = window.scrollY + 120;
+  let current = 0;
 
-  for (var i = 0; i < navSections.length; i++) {
-    if (navSections[i].offsetTop <= position) {
-      current = i;
+  navSections.forEach((section, index) => {
+    if (section.offsetTop <= position) {
+      current = index;
     }
-  }
+  });
 
-  for (var j = 0; j < navLinks.length; j++) {
-    if (j === current) {
-      navLinks[j].classList.add("active");
-    } else {
-      navLinks[j].classList.remove("active");
-    }
-  }
+  navLinks.forEach((link, index) => {
+    link.classList.toggle("active", index === current);
+  });
 }
 
 function checkScroll() {
-  if (window.scrollY > 40) {
-    navbar.classList.add("scrolled");
-  } else {
-    navbar.classList.remove("scrolled");
-  }
-
-  if (window.scrollY > 400) {
-    backToTop.classList.add("show");
-  } else {
-    backToTop.classList.remove("show");
-  }
+  navbar.classList.toggle("scrolled", window.scrollY > 40);
+  backToTop.classList.toggle("show", window.scrollY > 400);
 }
 
 function closeMenu() {
@@ -55,17 +44,13 @@ function updatePage() {
 }
 
 // Events
-for (var i = 0; i < navLinks.length; i++) {
-  navLinks[i].addEventListener("click", closeMenu);
-}
+navLinks.forEach((link) => {
+  link.addEventListener("click", closeMenu);
+});
 
 window.addEventListener("scroll", updatePage);
 window.addEventListener("resize", setActiveLink);
 backToTop.addEventListener("click", scrollToTop);
 
 // Start
-for (var j = 0; j < navLinks.length; j++) {
-  navSections.push(document.querySelector(navLinks[j].getAttribute("href")));
-}
-
 updatePage();

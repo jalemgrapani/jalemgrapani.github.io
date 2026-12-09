@@ -24,12 +24,12 @@
     --bs-body-line-height: 1.6;
     --bs-border-color: var(--line);
     --bs-secondary-color: var(--muted);
+    --bs-border-radius-xl: 1.5rem;
 }
 
 /* Base */
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: 72px;
 }
 
@@ -49,10 +49,6 @@ h3,
     font-family: var(--font-display);
 }
 
-.hero-title {
-    font-family: var(--bs-body-font-family);
-}
-
 a:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--sun);
@@ -63,10 +59,6 @@ button:focus-visible {
 
 .section {
     padding: 96px 0;
-}
-
-.category-light {
-    background: var(--white);
 }
 
 .category-tint {
@@ -93,12 +85,9 @@ button:focus-visible {
 }
 
 .eyebrow {
-    margin-bottom: 8px;
     color: var(--lagoon);
     font-size: 0.85rem;
-    font-weight: 600;
     letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .eyebrow i {
@@ -204,11 +193,9 @@ button:focus-visible {
 
 .hero-title {
     max-width: 13em;
-    color: var(--white);
     font-size: clamp(2.3rem, 6.5vw, 4.5rem);
     font-weight: 800;
     line-height: 1.12;
-    letter-spacing: -0.02em;
     text-shadow: 0 2px 4px hsla(192, 55%, 5%, 0.6), 0 6px 28px hsla(192, 55%, 5%, 0.75);
 }
 
@@ -227,24 +214,20 @@ button:focus-visible {
 
 .stat {
     padding: 36px 24px;
-    text-align: center;
 }
 
-.stat + .stat {
+.stat+.stat {
     border-top: 1px solid var(--tint);
 }
 
 .stat-number {
-    margin: 0;
     font-size: clamp(2.2rem, 5vw, 3.2rem);
     font-weight: 600;
     line-height: 1.1;
 }
 
 .stat-label {
-    margin: 4px 0 0;
     color: hsla(0, 0%, 100%, 0.88);
-    font-weight: 500;
 }
 
 /* Categories */
@@ -306,27 +289,10 @@ button:focus-visible {
 }
 
 .spot-card {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    overflow: hidden;
     background: linear-gradient(135deg, var(--lagoon), var(--ink));
-    border: 0;
-    border-radius: 24px;
-    color: var(--white);
-    text-align: left;
-    cursor: pointer;
 }
 
 .spot-img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     transition: transform 0.6s ease;
 }
 
@@ -336,29 +302,17 @@ button:focus-visible {
 }
 
 .spot-badge {
-    position: absolute;
-    top: 16px;
-    left: 16px;
     padding: 4px 14px;
-    background: var(--white);
-    border-radius: 50px;
     color: var(--ink);
     font-size: 0.85rem;
-    font-weight: 600;
 }
 
 .spot-open {
-    position: absolute;
     top: 14px;
     right: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 40px;
     height: 40px;
     background: var(--shade);
-    border-radius: 50%;
-    color: var(--white);
     font-size: 0.9rem;
     transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
@@ -371,26 +325,18 @@ button:focus-visible {
 }
 
 .spot-info {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
     padding: 80px 20px 20px;
     background: linear-gradient(180deg, hsla(192, 55%, 9%, 0), var(--shade));
 }
 
 .spot-place {
-    display: block;
     margin-bottom: 2px;
     color: var(--water);
     font-size: 0.9rem;
-    font-weight: 600;
 }
 
 .spot-title {
-    display: block;
     font-size: 1.4rem;
-    font-weight: 600;
     line-height: 1.2;
 }
 
@@ -413,14 +359,10 @@ button:focus-visible {
 }
 
 .tip-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 52px;
     height: 52px;
     margin-bottom: 20px;
     background: var(--mist);
-    border-radius: 50%;
     color: var(--lagoon);
     font-size: 1.2rem;
 }
@@ -460,15 +402,6 @@ button:focus-visible {
     --bs-modal-width: 640px;
 }
 
-.spot-modal {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: var(--white);
-    border-radius: 24px;
-}
-
 .spot-close {
     --bs-btn-close-opacity: 1;
     --bs-btn-close-hover-opacity: 1;
@@ -486,8 +419,6 @@ button:focus-visible {
 }
 
 .spot-modal-media {
-    position: relative;
-    flex-shrink: 0;
     min-height: 160px;
     padding: 16px 16px 0;
     background: var(--mist);
@@ -509,15 +440,13 @@ button:focus-visible {
     left: 28px;
     padding: 4px 14px;
     background: var(--sun);
-    border-radius: 50px;
     color: var(--ink);
     font-size: 0.85rem;
-    font-weight: 700;
 }
 
 .spot-modal-body {
     flex: 1;
-    padding: 20px 22px 20px;
+    padding: 20px 22px;
 }
 
 .spot-modal-category {
@@ -561,7 +490,7 @@ button:focus-visible {
     border-radius: 12px;
 }
 
-.spot-tip > i {
+.spot-tip>i {
     margin-top: 3px;
     color: var(--lagoon);
     font-size: 1.15rem;
@@ -576,12 +505,7 @@ button:focus-visible {
 }
 
 .spot-modal-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
     padding-top: 14px;
-    border-top: 1px solid var(--line);
 }
 
 .spot-modal-count {
@@ -592,16 +516,11 @@ button:focus-visible {
 }
 
 .btn-step {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     min-height: 44px;
     padding: 6px 18px;
     background: transparent;
     border: 1.5px solid var(--line);
-    border-radius: 50px;
     color: var(--ink);
-    font-weight: 600;
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -684,7 +603,7 @@ button:focus-visible {
 /* Responsive */
 
 @media (min-width: 768px) {
-    .stat + .stat {
+    .stat+.stat {
         border-top: 0;
         border-left: 1px solid var(--tint);
     }
@@ -705,7 +624,6 @@ button:focus-visible {
     .spot-feature .spot-summary {
         display: block;
     }
-
 }
 
 @media (min-width: 1200px) {
@@ -783,6 +701,7 @@ button:focus-visible {
 }
 
 @media (max-width: 400px) {
+
     .btn-main,
     .btn-ghost {
         width: 100%;
@@ -790,9 +709,6 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
 
     .navbar,
     .navbar-toggler-icon,

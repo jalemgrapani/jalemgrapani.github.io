@@ -1,5 +1,5 @@
 // Months
-var monthNames = [
+const monthNames = [
   "January",
   "February",
   "March",
@@ -15,7 +15,7 @@ var monthNames = [
 ];
 
 // Categories
-var categories = [
+const categories = [
   { name: "All", icon: "fa-border-all" },
   { name: "Beaches and Lagoons", icon: "fa-umbrella-beach" },
   { name: "Parks and Lakes", icon: "fa-tree" },
@@ -23,7 +23,7 @@ var categories = [
 ];
 
 // Spots
-var spots = [
+const spots = [
   {
     name: "El Nido",
     place: "North Palawan",
