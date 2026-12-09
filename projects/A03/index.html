@@ -29,11 +29,7 @@
     <div class="container-fluid pos d-flex flex-column">
       <!-- Header -->
       <div class="pos-header d-flex align-items-center flex-shrink-0">
-        <img
-          src="assets/img/JCO%20LOGO.png"
-          height="48"
-          alt="J.CO logo"
-        />
+        <img src="assets/img/JCO%20LOGO.png" height="48" alt="J.CO logo" />
         <h1 class="title">J.CO Donuts &amp; Coffee</h1>
       </div>
 
@@ -100,20 +96,70 @@
       aria-labelledby="purchaseModalLabel"
       aria-hidden="true"
     >
-      <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div
+        class="modal-dialog modal-dialog-centered modal-dialog-scrollable purchase-dialog"
+      >
         <div class="modal-content border-0">
-          <div class="modal-body text-center">
-            <div class="purchase-icon is-success" id="purchaseIcon">
-              <i class="fa-solid fa-circle-check"></i>
+          <div class="modal-body">
+            <div class="purchase-receipt">
+              <div class="text-center">
+                <img
+                  src="assets/img/JCO%20LOGO.png"
+                  height="40"
+                  alt="J.CO logo"
+                />
+                <p class="purchase-store">J.CO Donuts &amp; Coffee</p>
+                <p class="purchase-text">J.CO Philippines</p>
+              </div>
+
+              <h2 class="purchase-status" id="purchaseModalLabel">
+                <i class="fa-solid fa-circle-check"></i> Purchase confirmed
+              </h2>
+
+              <div class="purchase-info">
+                <div class="d-flex justify-content-between">
+                  <span>Order No.</span>
+                  <span id="purchaseOrderNumber"></span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Date</span>
+                  <span id="purchaseDate"></span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Time</span>
+                  <span id="purchaseTime"></span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Cashier</span>
+                  <span>Counter 1</span>
+                </div>
+              </div>
+
+              <div class="purchase-columns d-flex justify-content-between">
+                <span>Item</span>
+                <span>Amount</span>
+              </div>
+
+              <div class="purchase-items" id="purchaseItems"></div>
+
+              <div class="purchase-summary">
+                <div class="d-flex justify-content-between">
+                  <span>Total items</span>
+                  <span id="purchaseCount"></span>
+                </div>
+                <div class="purchase-total d-flex justify-content-between">
+                  <span>Total</span>
+                  <strong id="purchaseTotal"></strong>
+                </div>
+              </div>
+
+              <p class="purchase-thanks">Thank you for ordering!</p>
             </div>
-            <h2 class="purchase-heading mb-1" id="purchaseModalLabel"></h2>
-            <p class="purchase-message" id="purchaseMessage"></p>
-            <button
-              type="button"
-              class="pos-btn w-100"
-              data-bs-dismiss="modal"
-            >
-              OK
+          </div>
+
+          <div class="modal-footer border-0">
+            <button type="button" class="pos-btn w-100" data-bs-dismiss="modal">
+              Done
             </button>
           </div>
         </div>

@@ -9,7 +9,6 @@
     --brown: hsl(13, 78%, 23%);
     --orange: hsl(26, 91%, 54%);
     --orange-hover: hsl(27, 85%, 47%);
-    --orange-deep: hsl(26, 90%, 41%);
     --orange-tint: hsl(31, 100%, 89%);
     --danger: hsl(3, 71%, 41%);
     --danger-tint: hsl(6, 83%, 95%);
@@ -25,6 +24,7 @@
 
     --font-body: "Poppins", system-ui, "Segoe UI", sans-serif;
     --font-display: "Cal Sans", "Poppins", system-ui, sans-serif;
+     --font-receipt: "Courier New", Courier, monospace;
 
     --radius-lg: 18px;
     --radius-md: 12px;
@@ -44,18 +44,9 @@ body {
     font-family: var(--font-body);
 }
 
-.title,
-.receipt-title,
-.purchase-heading,
-.total-row strong {
-    color: var(--brown);
-    font-family: var(--font-display);
-    font-weight: 400;
-}
-
 .product-price,
 .receipt-sub,
-.qty-value,
+.qty-input,
 .total-row strong {
     font-variant-numeric: tabular-nums;
 }
@@ -237,7 +228,7 @@ body {
 
 .receipt-row {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr 5rem;
     align-items: center;
     gap: 6px 12px;
     padding: 12px 6px;
@@ -254,27 +245,27 @@ body {
     line-height: 1.3;
 }
 
-.receipt-sub {
-    font-weight: 600;
-    text-align: right;
-}
-
-.receipt-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
 .receipt-unit {
     color: var(--ink-soft);
     font-size: 0.8rem;
 }
 
+.receipt-sub {
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
 .qty {
     display: inline-flex;
     align-items: center;
+    justify-self: start;
     border: 1.5px solid var(--line-strong);
     border-radius: 999px;
+}
+
+.qty:focus-within {
+    border-color: var(--orange);
 }
 
 .qty-btn,
@@ -300,6 +291,7 @@ body {
 }
 
 .remove-btn {
+    justify-self: end;
     color: var(--ink-soft);
 }
 
@@ -308,11 +300,18 @@ body {
     color: var(--danger);
 }
 
-.qty-value {
-    min-width: 28px;
+.qty-input {
+    width: 3rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: var(--ink);
     font-weight: 600;
     text-align: center;
+}
+
+.qty-input:focus-visible {
+    outline: none;
 }
 
 .receipt-empty {
@@ -396,32 +395,100 @@ body {
 
 .modal-content {
     border-radius: var(--radius-lg);
+    background: var(--bg);
 }
 
 .modal-body {
-    padding: 28px 24px 24px;
+    padding: 20px 20px 8px;
 }
 
-.purchase-icon {
-    margin-bottom: 8px;
-    font-size: 2.6rem;
+.modal-footer {
+    padding: 8px 20px 20px;
 }
 
-.purchase-icon.is-success {
-    color: var(--success);
+.purchase-dialog {
+    --bs-modal-width: 360px;
 }
 
-.purchase-icon.is-warning {
-    color: var(--orange-deep);
+.purchase-receipt {
+    padding: 22px 20px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-receipt);
+    font-size: 0.85rem;
+    line-height: 1.5;
 }
 
-.purchase-heading {
-    font-size: 1.4rem;
+.purchase-store {
+    margin: 6px 0 0;
+    color: var(--brown);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
 }
 
-.purchase-message {
-    margin-bottom: 22px;
+.purchase-text {
+    margin: 0;
     color: var(--ink-soft);
+}
+
+.purchase-status {
+    margin: 14px 0;
+    padding: 8px 0;
+    border-top: 2px dashed var(--line-strong);
+    border-bottom: 2px dashed var(--line-strong);
+    color: var(--success);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.purchase-info {
+    padding-bottom: 12px;
+    border-bottom: 2px dashed var(--line-strong);
+}
+
+.purchase-columns {
+    padding: 10px 0 6px;
+    border-bottom: 1px dashed var(--line-strong);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.purchase-items {
+    padding: 6px 0;
+    border-bottom: 2px dashed var(--line-strong);
+}
+
+.purchase-item {
+    padding: 6px 0;
+}
+
+.purchase-detail {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+}
+
+.purchase-summary {
+    padding-top: 10px;
+}
+
+.purchase-total {
+    margin-top: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.purchase-thanks {
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 2px dashed var(--line-strong);
+    color: var(--ink-soft);
+    text-align: center;
 }
 
 /* Scrollbars */

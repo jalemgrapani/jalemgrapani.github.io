@@ -1,6 +1,7 @@
 // Variables
 var total = 0;
 var receiptItems = [];
+let orderNumber = 1;
 
 // Categories
 function loadCategories() {
@@ -89,59 +90,47 @@ function addToReceipt(categoryIndex, contentIndex) {
 
 // Receipt
 function updateReceipt() {
-  var receiptContainer = document.getElementById("receipt");
-  var totalValueElement = document.getElementById("totalValue");
-  var itemCountElement = document.getElementById("itemCount");
-  var confirmBtn = document.getElementById("confirmBtn");
+  const receiptContainer = document.getElementById("receipt");
+  const totalValueElement = document.getElementById("totalValue");
+  const itemCountElement = document.getElementById("itemCount");
+  const confirmBtn = document.getElementById("confirmBtn");
 
-  receiptContainer.innerHTML = "";
+  let content = "";
+  let count = 0;
   total = 0;
-  var count = 0;
 
-  receiptItems.forEach(function (item, index) {
+  receiptItems.forEach((item, index) => {
     if (item.quantity > 0) {
-      var subTotal = item.price * item.quantity;
+      const subTotal = item.price * item.quantity;
       total += subTotal;
       count += item.quantity;
 
-      receiptContainer.innerHTML +=
-        `
+      content += `
         <div class="receipt-row">
-          <span class="receipt-name">` +
-        item.name +
-        `</span>
-          <span class="receipt-sub">₱` +
-        subTotal +
-        `</span>
-          <div class="receipt-controls">
-            <div class="qty">
-              <button type="button" class="qty-btn" onclick="changeQuantity(` +
-        index +
-        `, -1)" aria-label="Remove one ` +
-        item.name +
-        `">
-                <i class="fa-solid fa-minus"></i>
-              </button>
-              <span class="qty-value">` +
-        item.quantity +
-        `</span>
-              <button type="button" class="qty-btn" onclick="changeQuantity(` +
-        index +
-        `, 1)" aria-label="Add one ` +
-        item.name +
-        `">
-                <i class="fa-solid fa-plus"></i>
-              </button>
-            </div>
-            <span class="receipt-unit">₱` +
-        item.price +
-        ` each</span>
+          <div>
+            <span class="receipt-name">${item.name}</span>
+            <span class="receipt-unit d-block">₱${item.price} each</span>
           </div>
-          <button type="button" class="remove-btn" onclick="changeQuantity(` +
-        index +
-        `, 0)" aria-label="Remove ` +
-        item.name +
-        ` from order">
+          <span class="receipt-sub">₱${subTotal}</span>
+          <div class="qty">
+            <button type="button" class="qty-btn" onclick="changeQuantity(${index}, -1)" aria-label="Remove one ${item.name}">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <input
+              type="text"
+              class="qty-input"
+              value="${item.quantity}"
+              inputmode="numeric"
+              maxlength="3"
+              onfocus="this.select()"
+              onchange="setQuantity(${index}, this.value)"
+              aria-label="Quantity of ${item.name}"
+            />
+            <button type="button" class="qty-btn" onclick="changeQuantity(${index}, 1)" aria-label="Add one ${item.name}">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+          <button type="button" class="remove-btn" onclick="changeQuantity(${index}, 0)" aria-label="Remove ${item.name} from order">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>
@@ -149,8 +138,8 @@ function updateReceipt() {
     }
   });
 
-  if (count == 0) {
-    receiptContainer.innerHTML = `
+  if (count === 0) {
+    content = `
       <div class="receipt-empty">
         <i class="fa-solid fa-receipt"></i>
         <p>No items in this order yet</p>
@@ -159,59 +148,96 @@ function updateReceipt() {
     `;
   }
 
-  totalValueElement.innerHTML = "₱" + total;
-
-  if (count == 1) {
-    itemCountElement.innerHTML = "1 item";
-  } else {
-    itemCountElement.innerHTML = count + " items";
-  }
-
-  confirmBtn.disabled = count == 0;
+  receiptContainer.innerHTML = content;
+  totalValueElement.textContent = `₱${total}`;
+  itemCountElement.textContent = count === 1 ? "1 item" : `${count} items`;
+  confirmBtn.disabled = count === 0;
 }
 
 // Quantity
 function changeQuantity(index, change) {
-  var item = receiptItems[index];
+  const item = receiptItems[index];
 
-  if (change == 0) {
+  if (change === 0) {
     item.quantity = 0;
   } else {
     item.quantity += change;
+
     if (item.quantity < 1) {
       item.quantity = 0;
+    }
+
+    if (item.quantity > 999) {
+      item.quantity = 999;
     }
   }
 
   updateReceipt();
 }
 
-// Purchase
-function confirmPurchase() {
-  var hasItems = receiptItems.some(function (item) {
-    return item.quantity > 0;
-  });
+function setQuantity(index, value) {
+  const quantity = parseInt(value, 10);
 
-  var purchaseIcon = document.getElementById("purchaseIcon");
-  var purchaseTitle = document.getElementById("purchaseModalLabel");
-  var purchaseMessage = document.getElementById("purchaseMessage");
-
-  if (hasItems) {
-    purchaseIcon.className = "purchase-icon is-success";
-    purchaseIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
-    purchaseTitle.innerText = "Purchase confirmed";
-    purchaseMessage.innerText = "₱" + total + " total. Thank you for ordering!";
-    receiptItems = [];
-    total = 0;
-    updateReceipt();
-  } else {
-    purchaseIcon.className = "purchase-icon is-warning";
-    purchaseIcon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
-    purchaseTitle.innerText = "Nothing to purchase";
-    purchaseMessage.innerText = "Add at least one item to the order first.";
+  if (!Number.isNaN(quantity) && quantity >= 0) {
+    receiptItems[index].quantity = Math.min(quantity, 999);
   }
 
-  var purchaseModal = new bootstrap.Modal(
+  updateReceipt();
+}
+
+// Purchase
+function formatPrice(price) {
+  return `₱${price.toFixed(2)}`;
+}
+
+function displayPurchaseReceipt(items) {
+  const now = new Date();
+  const count = items.reduce((sum, item) => sum + item.quantity, 0);
+  let content = "";
+
+  items.forEach((item) => {
+    content += `
+      <div class="purchase-item">
+        <div class="d-flex justify-content-between gap-3">
+          <span>${item.name}</span>
+          <span class="text-nowrap">${formatPrice(item.price * item.quantity)}</span>
+        </div>
+        <div class="purchase-detail">${item.quantity} x ${formatPrice(item.price)}</div>
+      </div>
+    `;
+  });
+
+  document.getElementById("purchaseOrderNumber").textContent = String(
+    orderNumber,
+  ).padStart(4, "0");
+  document.getElementById("purchaseDate").textContent = now.toLocaleDateString(
+    "en-PH",
+    { year: "numeric", month: "short", day: "2-digit" },
+  );
+  document.getElementById("purchaseTime").textContent = now.toLocaleTimeString(
+    "en-PH",
+    { hour: "2-digit", minute: "2-digit" },
+  );
+  document.getElementById("purchaseItems").innerHTML = content;
+  document.getElementById("purchaseCount").textContent = count;
+  document.getElementById("purchaseTotal").textContent = formatPrice(total);
+}
+
+function confirmPurchase() {
+  const items = receiptItems.filter((item) => item.quantity > 0);
+
+  if (items.length === 0) {
+    return;
+  }
+
+  displayPurchaseReceipt(items);
+
+  receiptItems = [];
+  total = 0;
+  orderNumber += 1;
+  updateReceipt();
+
+  const purchaseModal = bootstrap.Modal.getOrCreateInstance(
     document.getElementById("purchaseModal"),
   );
   purchaseModal.show();
