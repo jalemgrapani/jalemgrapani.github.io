@@ -3,8 +3,6 @@ var navbar = document.getElementById("navbar");
 var footerYear = document.getElementById("footerYear");
 var body = document.getElementById("body");
 var themeButton = document.getElementById("btnColor");
-var socialButton = document.getElementById("btnExpand");
-var socialLinks = document.getElementById("socialLinks");
 var menu = document.getElementById("navbarNavDropdown");
 var heroCarousel = document.getElementById("heroCarousel");
 var backToTop = document.getElementById("backToTop");
@@ -13,6 +11,14 @@ var navSections = [];
 var lockTime = 0;
 var savedMode = localStorage.getItem("colorMode");
 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// The hero slides turn by themselves and loop forever
+new bootstrap.Carousel(heroCarousel, {
+    ride: "carousel",
+    interval: 4000,
+    pause: false,
+    wrap: true
+});
 
 // Functions
 function setColorMode(mode) {
@@ -32,19 +38,7 @@ function setColorMode(mode) {
 
 function checkScroll() {
     navbar.classList.toggle("scrolled", window.scrollY > 40);
-    backToTop.classList.toggle("visible", window.scrollY > 600);
-}
-
-function toggleSocial() {
-    var isHidden = socialLinks.classList.toggle("d-none");
-
-    if (isHidden) {
-        socialButton.textContent = "Follow Us";
-        socialButton.setAttribute("aria-expanded", "false");
-    } else {
-        socialButton.textContent = "Close";
-        socialButton.setAttribute("aria-expanded", "true");
-    }
+    backToTop.classList.toggle("d-none", window.scrollY <= 600);
 }
 
 function showActiveLink(current) {
@@ -98,12 +92,6 @@ if (savedMode) {
     setColorMode("dark");
 }
 
-// The hero slides only turn by themselves when the visitor has not asked for less motion
-new bootstrap.Carousel(heroCarousel, {
-    ride: reducedMotion ? false : "carousel",
-    interval: reducedMotion ? false : 5000
-});
-
 // Events
 themeButton.addEventListener("click", function() {
     if (body.getAttribute("data-bs-theme") === "light") {
@@ -112,8 +100,6 @@ themeButton.addEventListener("click", function() {
         setColorMode("light");
     }
 });
-
-socialButton.addEventListener("click", toggleSocial);
 
 backToTop.addEventListener("click", function() {
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
