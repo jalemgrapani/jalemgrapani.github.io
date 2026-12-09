@@ -32,43 +32,92 @@
 }
 
 /* Base */
-html { scroll-padding-top: 5rem; }
+html {
+    scroll-padding-top: 5rem;
+}
 
-h1, h2, h3, h4, .serif, .dish-name {
+h1,
+h2,
+h3,
+h4,
+.serif,
+.dish-name {
     font-family: "Fraunces", Georgia, serif;
     font-weight: 600;
 }
 
-a:focus-visible, button:focus-visible {
+a:focus-visible,
+button:focus-visible {
     outline: 3px solid var(--calamansi);
     outline-offset: 2px;
 }
 
-.btn:focus-visible { box-shadow: none; }
+.btn:focus-visible {
+    box-shadow: none;
+}
 
-.section, .cta { padding-block: 5rem; }
-.section-text { max-width: 40rem; }
-.circle { width: 3rem; height: 3rem; }
-.text-gold { color: var(--calamansi); }
-.text-accent { color: var(--accent); }
-.border-accent { border-color: var(--accent) !important; }
-.accent-fill { background: var(--accent); color: var(--on-accent); }
-.eyebrow { letter-spacing: 0.14em; }
+.section,
+.cta {
+    padding-block: 5rem;
+}
 
-.lift, .dish {
+.section-text {
+    max-width: 40rem;
+}
+
+.circle {
+    width: 3rem;
+    height: 3rem;
+}
+
+.text-gold {
+    color: var(--calamansi);
+}
+
+.text-accent {
+    color: var(--accent);
+}
+
+.border-accent {
+    border-color: var(--accent) !important;
+}
+
+.accent-fill {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.eyebrow {
+    letter-spacing: 0.14em;
+}
+
+.lift,
+.dish {
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
 
-.lift:hover, .dish:hover, .dish:focus-visible {
+.lift:hover,
+.dish:hover,
+.dish:focus-visible {
     border-color: var(--accent) !important;
     box-shadow: 0 14px 34px hsla(14, 40%, 8%, 0.14);
     transform: translateY(-4px);
 }
 
-.zoom img, .dish-photo img { transition: transform 0.5s; }
-.zoom:hover img, .dish:hover img, .dish:focus-visible img { transform: scale(1.06); }
+.zoom img,
+.dish-photo img {
+    transition: transform 0.5s;
+}
 
-.icon-link { transition: background-color 0.2s, color 0.2s; }
+.zoom:hover img,
+.dish:hover img,
+.dish:focus-visible img {
+    transform: scale(1.06);
+}
+
+.icon-link {
+    transition: background-color 0.2s, color 0.2s;
+}
 
 .icon-link:hover {
     background: var(--calamansi);
@@ -101,7 +150,9 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Navigation: Bootstrap's own navbar variables carry the colors */
-.navigation { z-index: 3; }
+.navigation {
+    z-index: 3;
+}
 
 .navbar {
     --nav-ink: #fff;
@@ -129,11 +180,60 @@ a:focus-visible, button:focus-visible {
     text-underline-offset: 8px;
 }
 
-/* The menu icon takes the nav color */
+/* Menu icon: three bars that turn into an X when the menu is open */
+.navbar-toggler {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+}
+
 .navbar-toggler-icon {
+    --bar: 2px;
+    position: relative;
+    display: block;
+    width: 1.5rem;
+    height: var(--bar);
     background: var(--nav-accent);
-    -webkit-mask: var(--bs-navbar-toggler-icon-bg) center / contain no-repeat;
-    mask: var(--bs-navbar-toggler-icon-bg) center / contain no-repeat;
+    background-image: none;
+    border-radius: 2px;
+    transition: background-color 0.2s;
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: var(--bar);
+    background: var(--nav-accent);
+    border-radius: 2px;
+    transition: top 0.25s, transform 0.25s;
+}
+
+.navbar-toggler-icon::before {
+    top: -7px;
+}
+
+.navbar-toggler-icon::after {
+    top: 7px;
+}
+
+/* Open state: the middle bar fades and the outer bars cross */
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+    background: transparent;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+    top: 0;
+    transform: rotate(-45deg);
 }
 
 /* Light and dark mode switch: a sun and a moon, with a sliding thumb */
@@ -147,9 +247,12 @@ a:focus-visible, button:focus-visible {
     color: var(--nav-ink);
 }
 
-.theme-switch:hover { border-color: var(--calamansi); }
+.theme-switch:hover {
+    border-color: var(--calamansi);
+}
 
-.theme-switch i, .theme-thumb {
+.theme-switch i,
+.theme-thumb {
     width: 1.6rem;
     height: 1.6rem;
 }
@@ -171,10 +274,14 @@ a:focus-visible, button:focus-visible {
     transition: transform 0.25s;
 }
 
-.theme-switch[aria-checked="true"] .theme-thumb { transform: translateX(1.6rem); }
+.theme-switch[aria-checked="true"] .theme-thumb {
+    transform: translateX(1.6rem);
+}
 
 .theme-switch[aria-checked="false"] .bi-sun-fill,
-.theme-switch[aria-checked="true"] .bi-moon-stars-fill { color: var(--ember-deep); }
+.theme-switch[aria-checked="true"] .bi-moon-stars-fill {
+    color: var(--ember-deep);
+}
 
 /* Hero: a solid color with soft glows, no background photo */
 .hero {
@@ -203,10 +310,14 @@ a:focus-visible, button:focus-visible {
     line-height: 1.02;
 }
 
-.hero-lead { max-width: 30rem; }
+.hero-lead {
+    max-width: 30rem;
+}
 
 /* Hero photos sit in a wide rounded frame so less of each photo is cropped */
-.hero-carousel { max-width: 34rem; }
+.hero-carousel {
+    max-width: 34rem;
+}
 
 .hero-carousel .carousel-inner {
     border-radius: 1.5rem;
@@ -221,14 +332,19 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Gallery */
-.search-box { max-width: 30rem; min-height: 3.5rem; }
+.search-box {
+    max-width: 30rem;
+    min-height: 3.5rem;
+}
 
 .search-box:focus-within {
     border-color: var(--accent) !important;
     box-shadow: 0 0 0 3px hsla(42, 93%, 56%, 0.4);
 }
 
-.dish-grid { grid-template-columns: repeat(auto-fill, minmax(min(16rem, 45%), 1fr)); }
+.dish-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 45%), 1fr));
+}
 
 /* Categories are plain words; the chosen one is underlined */
 .filter-tab {
@@ -245,7 +361,9 @@ a:focus-visible, button:focus-visible {
     transition: border-color 0.2s, color 0.2s;
 }
 
-.filter-tab:hover { color: var(--accent); }
+.filter-tab:hover {
+    color: var(--accent);
+}
 
 .filter-tab[aria-pressed="true"] {
     border-bottom-color: var(--accent);
@@ -253,9 +371,14 @@ a:focus-visible, button:focus-visible {
     font-weight: 700;
 }
 
-.filter-name { font-size: 1.05rem; }
+.filter-name {
+    font-size: 1.05rem;
+}
+
 /* The numbers are hidden; screen readers still hear them in each button's label */
-.count { display: none; }
+.count {
+    display: none;
+}
 
 /* Dish cards (built by cards.js) */
 .dish {
@@ -305,7 +428,8 @@ a:focus-visible, button:focus-visible {
     transition: background-color 0.2s, color 0.2s;
 }
 
-.dish:hover .dish-zoom, .dish:focus-visible .dish-zoom {
+.dish:hover .dish-zoom,
+.dish:focus-visible .dish-zoom {
     background: var(--calamansi);
     color: var(--ember-deep);
 }
@@ -334,7 +458,9 @@ a:focus-visible, button:focus-visible {
     --bs-modal-bg: var(--bs-tertiary-bg);
 }
 
-.modal-backdrop { --bs-backdrop-zindex: 4; }
+.modal-backdrop {
+    --bs-backdrop-zindex: 4;
+}
 
 .modal-img {
     min-height: 12rem;
@@ -350,7 +476,9 @@ a:focus-visible, button:focus-visible {
     padding: 1.25rem 1.5rem 1.5rem;
 }
 
-.modal-footer { justify-content: space-between; }
+.modal-footer {
+    justify-content: space-between;
+}
 
 /* Action and footer */
 .cta {
@@ -387,12 +515,22 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (max-width: 767.98px) {
-    .section, .cta { padding-block: 4rem; }
-    .modal-img { max-height: calc(100vh - 24rem); }
+
+    .section,
+    .cta {
+        padding-block: 4rem;
+    }
+
+    .modal-img {
+        max-height: calc(100vh - 24rem);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         transition: none !important;
     }
 }

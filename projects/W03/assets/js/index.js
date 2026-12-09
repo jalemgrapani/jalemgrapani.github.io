@@ -79,6 +79,12 @@ function updatePage() {
     checkScroll();
 }
 
+function closeMenu() {
+    if (menu.classList.contains("show")) {
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    }
+}
+
 // Setup
 footerYear.textContent = new Date().getFullYear();
 
@@ -113,11 +119,22 @@ menu.addEventListener("hidden.bs.collapse", function() {
     navbar.classList.remove("open");
 });
 
+// Escape or a tap outside the navbar closes the menu
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
+document.addEventListener("click", function(event) {
+    if (!navbar.contains(event.target)) {
+        closeMenu();
+    }
+});
+
 navLinks.forEach(function(link, index) {
     link.addEventListener("click", function() {
-        if (menu.classList.contains("show")) {
-            bootstrap.Collapse.getOrCreateInstance(menu).hide();
-        }
+        closeMenu();
 
         lockTime = Date.now() + 800;
         showActiveLink(index);
