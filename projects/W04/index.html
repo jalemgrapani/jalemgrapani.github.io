@@ -33,15 +33,17 @@
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
 
-  <body>
+  <body class="d-flex flex-column">
     <div class="container-fluid px-0 d-flex flex-column flex-grow-1">
       <!-- Navigation -->
       <div class="navigation fixed-top">
-        <nav id="navbar" class="navbar navbar-expand-lg navbar-dark">
+        <nav id="navbar" class="navbar navbar-expand-lg navbar-dark p-0">
           <div class="container position-relative">
-            <a class="navbar-brand" href="index.html">League of Legends</a>
+            <a class="navbar-brand fw-bold" href="index.html"
+              >League of Legends</a
+            >
             <button
-              class="navbar-toggler"
+              class="navbar-toggler border-0 shadow-none"
               type="button"
               data-bs-toggle="collapse"
               data-bs-target="#navbarNav"
@@ -98,7 +100,9 @@
         <div class="container hero-content">
           <div class="row">
             <div class="col-12 col-lg-8">
-              <h1 class="hero-title">League of Legends Champion Guide</h1>
+              <h1 class="hero-title mb-3 fw-bold">
+                League of Legends Champion Guide
+              </h1>
               <p class="hero-lead">
                 Browse every champion, check their roles and read their lore.
               </p>
@@ -122,7 +126,7 @@
         <div class="container">
           <div class="row mb-5">
             <div class="col-12 col-lg-8">
-              <h2 class="section-title">Where to Start</h2>
+              <h2 class="section-title mb-3 fw-semibold">Where to Start</h2>
               <p class="body-text mb-0">
                 Pick a starting point below to explore the champions of League
                 of Legends.
@@ -132,49 +136,49 @@
           <div class="row row-cols-1 row-cols-md-3 g-4">
             <div class="col">
               <a
-                class="explore-card d-block h-100 text-decoration-none"
+                class="explore-card d-block h-100 text-decoration-none rounded-4"
                 href="champions.html"
               >
-                <i class="fa-solid fa-users explore-icon"></i>
-                <h3 class="explore-title">Champions List</h3>
+                <i class="fa-solid fa-users explore-icon mb-3"></i>
+                <h3 class="explore-title fw-semibold">Champions List</h3>
                 <p class="explore-text">
                   Browse and search every League of Legends champion, 20 per
                   page.
                 </p>
-                <span class="explore-hint"
+                <span class="explore-hint fw-bold"
                   >View the list <i class="fa-solid fa-arrow-right"></i
                 ></span>
               </a>
             </div>
             <div class="col">
               <a
-                class="explore-card d-block h-100 text-decoration-none"
+                class="explore-card d-block h-100 text-decoration-none rounded-4"
                 href="items.html"
               >
-                <i class="fa-solid fa-shield-halved explore-icon"></i>
-                <h3 class="explore-title">Items</h3>
+                <i class="fa-solid fa-shield-halved explore-icon mb-3"></i>
+                <h3 class="explore-title fw-semibold">Items</h3>
                 <p class="explore-text">
                   Browse every item and see what it does.
                 </p>
-                <span class="explore-hint"
+                <span class="explore-hint fw-bold"
                   >View items <i class="fa-solid fa-arrow-right"></i
                 ></span>
               </a>
             </div>
             <div class="col">
               <a
-                class="explore-card d-block h-100 text-decoration-none"
+                class="explore-card d-block h-100 text-decoration-none rounded-4"
                 href="https://www.leagueoflegends.com/en-us/"
                 target="_blank"
                 rel="noopener"
               >
-                <i class="fa-solid fa-globe explore-icon"></i>
-                <h3 class="explore-title">Official Website</h3>
+                <i class="fa-solid fa-globe explore-icon mb-3"></i>
+                <h3 class="explore-title fw-semibold">Official Website</h3>
                 <p class="explore-text">
                   Read the latest news and updates on the official League of
                   Legends site.
                 </p>
-                <span class="explore-hint"
+                <span class="explore-hint fw-bold"
                   >Visit the site <i class="fa-solid fa-arrow-right"></i
                 ></span>
               </a>
@@ -188,7 +192,7 @@
         <footer class="site-footer">
           <div class="row g-0 justify-content-center">
             <div class="col-12 col-lg-10 px-3">
-              <p class="footer-bottom mb-0">
+              <p class="footer-bottom mb-0 text-center">
                 &copy; <span id="footerYear">2026</span> This is a fan-made,
                 non-commercial project and is not affiliated with or endorsed by
                 Riot Games, Inc. League of Legends and Riot Games are trademarks

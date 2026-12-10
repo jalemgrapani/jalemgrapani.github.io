@@ -25,20 +25,25 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
-    <!-- Custom Styles -->
+    <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/champions.css" />
   </head>
 
-  <body>
+  <body class="d-flex flex-column">
     <div class="container-fluid px-0">
       <!-- Navigation -->
       <div>
-        <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <nav
+          id="navbar"
+          class="navbar navbar-expand-lg navbar-dark fixed-top p-0"
+        >
           <div class="container">
-            <a class="navbar-brand" href="index.html">League of Legends</a>
+            <a class="navbar-brand fw-bold" href="index.html"
+              >League of Legends</a
+            >
             <button
-              class="navbar-toggler"
+              class="navbar-toggler border-0 shadow-none"
               type="button"
               data-bs-toggle="collapse"
               data-bs-target="#navbarNav"
@@ -92,8 +97,8 @@
       <div class="page-hero">
         <div class="row g-0">
           <div class="col-12 col-lg-8 mx-auto px-3 text-center">
-            <h1 class="hero-title">Champions</h1>
-            <p class="hero-lead">
+            <h1 class="hero-title mb-3 fw-bold">Champions</h1>
+            <p class="hero-lead mb-0 mx-auto">
               Browse every League of Legends champion, or search by name.
             </p>
           </div>
@@ -105,12 +110,12 @@
         <div class="container">
           <div class="row justify-content-center mb-4">
             <div class="col-12 col-md-10 col-lg-6">
-              <label class="search-label" for="searchInput"
+              <label class="search-label d-block mb-2" for="searchInput"
                 >Find a champion</label
               >
-              <div class="search-box">
+              <div class="search-box d-flex align-items-center">
                 <svg
-                  class="search-icon"
+                  class="search-icon flex-shrink-0"
                   width="22"
                   height="22"
                   viewBox="0 0 24 24"
@@ -134,6 +139,29 @@
             </div>
           </div>
 
+          <!-- Toolbar -->
+          <div
+            class="toolbar d-flex flex-wrap align-items-start justify-content-between"
+           
+          >
+            <div
+              class="filter-group d-flex"
+              id="filterContainer"
+              role="group"
+              aria-label="Filter by role"
+            ></div>
+            <div class="sort-group d-flex align-items-center flex-shrink-0">
+              <label
+                class="sort-label fw-semibold text-nowrap"
+                for="sortSelect"
+                >Sort by</label
+              >
+              <select class="sort-select" id="sortSelect">
+                <option value="name">Name (A to Z)</option>
+                <option value="nameDesc">Name (Z to A)</option>
+              </select>
+            </div>
+          </div>
           <p class="search-status" id="searchStatus" aria-live="polite"></p>
 
           <div class="row gx-3 gy-0" id="championContainer"></div>
@@ -141,7 +169,7 @@
           <div class="mt-5">
             <nav aria-label="Page navigation">
               <ul
-                class="pagination justify-content-center"
+                class="pagination justify-content-center flex-wrap"
                 id="pagination"
               ></ul>
             </nav>
@@ -154,7 +182,7 @@
         <footer class="site-footer">
           <div class="row g-0 justify-content-center">
             <div class="col-12 col-lg-10 px-3">
-              <p class="footer-bottom mb-0">
+              <p class="footer-bottom mb-0 text-center">
                 &copy; <span id="footerYear">2026</span> This is a fan-made,
                 non-commercial project and is not affiliated with or endorsed by
                 Riot Games, Inc. League of Legends and Riot Games are trademarks
@@ -175,8 +203,8 @@
     ></script>
     <script src="assets/js/champions.js"></script>
     <script>
-      var footerYear = document.getElementById("footerYear");
-      footerYear.textContent = new Date().getFullYear();
+      document.getElementById("footerYear").textContent =
+        new Date().getFullYear();
     </script>
   </body>
 </html>

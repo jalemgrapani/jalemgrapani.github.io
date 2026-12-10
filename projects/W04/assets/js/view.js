@@ -1,22 +1,22 @@
 // Variables
-var version = "16.23.1";
-var params = new URLSearchParams(window.location.search);
-var championId = params.get("championName");
-var championImage = document.getElementById("championImage");
-var championTitle = document.getElementById("championTitle");
-var championName = document.getElementById("championName");
-var championRole = document.getElementById("championRole");
-var championDescription = document.getElementById("championDescription");
-var abilityList = document.getElementById("abilityList");
-var ratingList = document.getElementById("ratingList");
-var statList = document.getElementById("statList");
-var ratings = [
+const version = "16.23.1";
+const params = new URLSearchParams(window.location.search);
+const championId = params.get("championName");
+const championImage = document.getElementById("championImage");
+const championTitle = document.getElementById("championTitle");
+const championName = document.getElementById("championName");
+const championRole = document.getElementById("championRole");
+const championDescription = document.getElementById("championDescription");
+const abilityList = document.getElementById("abilityList");
+const ratingList = document.getElementById("ratingList");
+const statList = document.getElementById("statList");
+const ratings = [
   { label: "Attack", key: "attack" },
   { label: "Defense", key: "defense" },
   { label: "Magic", key: "magic" },
   { label: "Difficulty", key: "difficulty" },
 ];
-var baseStats = [
+const baseStats = [
   { label: "Health", key: "hp" },
   { label: "Mana", key: "mp" },
   { label: "Armor", key: "armor" },
@@ -35,7 +35,7 @@ function escapeHtml(text) {
     .replace(/"/g, "&quot;");
 }
 
-// The API sometimes returns <br> and other tags inside text
+// Sanitizing
 function cleanText(text) {
   return String(text || "")
     .replace(/<br\s*\/?>/gi, "\n")
@@ -55,24 +55,19 @@ function displayError(message) {
 }
 
 function displayHero(champion) {
-  var splashUrl =
-    "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/" +
-    champion.id +
-    "_0.jpg";
-  var tileUrl =
-    "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/" +
-    champion.id +
-    "_0.jpg";
+  const splashUrl = `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${champion.id}_0.jpg`;
+  const tileUrl = `https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/${champion.id}_0.jpg`;
 
-  document.title = champion.name + " | League of Legends";
-  // Sets the role colour (--type), same as your original page
+  document.title = `${champion.name} | League of Legends`;
+
+  // Role
   if (champion.tags[0]) {
-    document.body.classList.add(champion.tags[0].toLowerCase() + "-bg");
+    document.body.classList.add(`${champion.tags[0].toLowerCase()}-bg`);
   }
-  championImage.alt = "";
+
   championImage.src = splashUrl;
 
-  // Fallback
+  // Images
   championImage.addEventListener("error", () => {
     if (championImage.src !== tileUrl) {
       championImage.src = tileUrl;
@@ -82,12 +77,15 @@ function displayHero(champion) {
   championTitle.textContent = champion.title;
   championName.textContent = champion.name;
   championRole.innerHTML = champion.tags
-    .map((tag) => `<span class="attribute-box">${escapeHtml(tag)}</span>`)
+    .map(
+      (tag) =>
+        `<span class="attribute-box rounded-5 fw-bold">${escapeHtml(tag)}</span>`,
+    )
     .join("");
 }
 
 function displayLore(champion) {
-  var paragraphs = cleanText(champion.lore)
+  const paragraphs = cleanText(champion.lore)
     .split(/\n+/)
     .filter((text) => text.trim() !== "");
 
@@ -98,27 +96,27 @@ function displayLore(champion) {
 
 function createAbility(key, name, description, imageUrl) {
   return `
-    <article class="ability">
-      <div class="ability-frame">
-        <img src="${imageUrl}" alt="" width="56" height="56" loading="lazy">
-        <span class="ability-key">${key}</span>
+    <article class="ability d-flex align-items-start">
+      <div class="ability-frame position-relative flex-shrink-0">
+        <img class="d-block" src="${imageUrl}" alt="" width="56" height="56" loading="lazy">
+        <span class="ability-key position-absolute fw-bold text-center">${key}</span>
       </div>
       <div>
-        <h3 class="ability-name">${escapeHtml(name)}</h3>
-        <p class="ability-text">${escapeHtml(cleanText(description))}</p>
+        <h3 class="ability-name mb-1 fw-semibold">${escapeHtml(name)}</h3>
+        <p class="ability-text mb-0">${escapeHtml(cleanText(description))}</p>
       </div>
     </article>
   `;
 }
 
 function displayAbilities(champion) {
-  var base = "https://ddragon.leagueoflegends.com/cdn/" + version + "/img/";
-  var keys = ["Q", "W", "E", "R"];
-  var content = createAbility(
+  const base = `https://ddragon.leagueoflegends.com/cdn/${version}/img/`;
+  const keys = ["Q", "W", "E", "R"];
+  let content = createAbility(
     "P",
     champion.passive.name,
     champion.passive.description,
-    base + "passive/" + champion.passive.image.full,
+    `${base}passive/${champion.passive.image.full}`,
   );
 
   champion.spells.forEach((spell, index) => {
@@ -126,7 +124,7 @@ function displayAbilities(champion) {
       keys[index],
       spell.name,
       spell.description,
-      base + "spell/" + spell.image.full,
+      `${base}spell/${spell.image.full}`,
     );
   });
 
@@ -136,13 +134,13 @@ function displayAbilities(champion) {
 function displayRatings(champion) {
   ratingList.innerHTML = ratings
     .map((rating) => {
-      var value = champion.info[rating.key];
+      const value = champion.info[rating.key];
 
       return `
-        <div class="rating">
-          <span class="rating-label">${rating.label}</span>
-          <span class="rating-bar" role="img" aria-label="${rating.label} ${value} out of 10"><span class="rating-fill" style="width: ${value * 10}%"></span></span>
-          <span class="rating-value">${value}</span>
+        <div class="rating d-grid align-items-center">
+          <span class="rating-label fw-semibold">${rating.label}</span>
+          <span class="rating-bar d-block overflow-hidden rounded-4" role="img" aria-label="${rating.label} ${value} out of 10"><span class="rating-fill d-block h-100 rounded-4" style="width: ${value * 10}%"></span></span>
+          <span class="rating-value fw-bold text-end">${value}</span>
         </div>
       `;
     })
@@ -152,10 +150,10 @@ function displayRatings(champion) {
 function displayStats(champion) {
   statList.innerHTML = baseStats
     .map((stat) => {
-      var value = champion.stats[stat.key];
-      var text = value > 0 ? Math.round(value * 10) / 10 : "None";
+      const value = champion.stats[stat.key];
+      const text = value > 0 ? Math.round(value * 10) / 10 : "None";
 
-      return `<div class="stat-row"><dt>${stat.label}</dt><dd>${text}</dd></div>`;
+      return `<div class="stat-row d-flex justify-content-between gap-3"><dt>${stat.label}</dt><dd>${text}</dd></div>`;
     })
     .join("");
 }
@@ -167,20 +165,16 @@ async function getChampion() {
   }
 
   try {
-    var response = await fetch(
-      "https://ddragon.leagueoflegends.com/cdn/" +
-        version +
-        "/data/en_US/champion/" +
-        encodeURIComponent(championId) +
-        ".json",
+    const response = await fetch(
+      `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion/${encodeURIComponent(championId)}.json`,
     );
 
     if (!response.ok) {
       throw new Error("Request failed");
     }
 
-    var data = await response.json();
-    var champion = Object.values(data.data)[0];
+    const data = await response.json();
+    const champion = Object.values(data.data)[0];
 
     displayHero(champion);
     displayLore(champion);
@@ -189,7 +183,9 @@ async function getChampion() {
     displayStats(champion);
   } catch (error) {
     console.error(error.message);
-    displayError("Could not load this champion. Check your connection and refresh the page.");
+    displayError(
+      "Could not load this champion. Check your connection and refresh the page.",
+    );
   }
 }
 
