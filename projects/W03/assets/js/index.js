@@ -1,145 +1,121 @@
 // Variables
-var navbar = document.getElementById("navbar");
-var footerYear = document.getElementById("footerYear");
-var body = document.getElementById("body");
-var themeButton = document.getElementById("btnColor");
-var menu = document.getElementById("navbarNavDropdown");
-var heroCarousel = document.getElementById("heroCarousel");
-var backToTop = document.getElementById("backToTop");
-var navLinks = document.querySelectorAll(".navbar-nav .nav-link");
-var navSections = [];
-var lockTime = 0;
-var savedMode = localStorage.getItem("colorMode");
-var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// The hero slides turn by themselves and loop forever
-new bootstrap.Carousel(heroCarousel, {
-    ride: "carousel",
-    interval: 4000,
-    pause: false,
-    wrap: true
+const navbar = document.getElementById("navbar");
+const footerYear = document.getElementById("footerYear");
+const body = document.getElementById("body");
+const themeButton = document.getElementById("btnColor");
+const menu = document.getElementById("navbarNavDropdown");
+const backToTop = document.getElementById("backToTop");
+const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+const savedMode = localStorage.getItem("colorMode");
+const navSections = Array.from(navLinks).map((link) => {
+  return document.querySelector(link.getAttribute("href"));
 });
+let lockTime = 0;
 
 // Functions
 function setColorMode(mode) {
-    body.setAttribute("data-bs-theme", mode);
+  const isDark = mode === "dark";
 
-    // The switch is on when dark mode is on
-    if (mode === "dark") {
-        themeButton.setAttribute("aria-checked", "true");
-        themeButton.title = "Switch to light mode";
-    } else {
-        themeButton.setAttribute("aria-checked", "false");
-        themeButton.title = "Switch to dark mode";
-    }
+  body.setAttribute("data-bs-theme", mode);
+  themeButton.setAttribute("aria-checked", isDark);
+  themeButton.title = isDark ? "Switch to light mode" : "Switch to dark mode";
 
-    localStorage.setItem("colorMode", mode);
+  localStorage.setItem("colorMode", mode);
 }
 
 function checkScroll() {
-    navbar.classList.toggle("scrolled", window.scrollY > 40);
-    backToTop.classList.toggle("d-none", window.scrollY <= 600);
+  navbar.classList.toggle("scrolled", window.scrollY > 40);
+  backToTop.classList.toggle("d-none", window.scrollY <= 600);
 }
 
 function showActiveLink(current) {
-    navLinks.forEach(function(link, index) {
-        if (index === current) {
-            link.classList.add("active");
-            link.setAttribute("aria-current", "page");
-        } else {
-            link.classList.remove("active");
-            link.removeAttribute("aria-current");
-        }
-    });
+  navLinks.forEach((link, index) => {
+    if (index === current) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.classList.remove("active");
+      link.removeAttribute("aria-current");
+    }
+  });
 }
 
 function setActiveLink() {
-    var current = 0;
-    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const atBottom =
+    window.innerHeight + window.scrollY >=
+    document.documentElement.scrollHeight - 2;
+  let current = 0;
 
-    if (Date.now() < lockTime) {
-        return;
+  if (Date.now() < lockTime) {
+    return;
+  }
+
+  navSections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= 120) {
+      current = index;
     }
+  });
 
-    navSections.forEach(function(section, index) {
-        if (section.getBoundingClientRect().top <= 120) {
-            current = index;
-        }
-    });
+  if (atBottom) {
+    current = navSections.length - 1;
+  }
 
-    if (atBottom) {
-        current = navSections.length - 1;
-    }
-
-    showActiveLink(current);
+  showActiveLink(current);
 }
 
 function updatePage() {
-    setActiveLink();
-    checkScroll();
+  setActiveLink();
+  checkScroll();
 }
 
 function closeMenu() {
-    if (menu.classList.contains("show")) {
-        bootstrap.Collapse.getOrCreateInstance(menu).hide();
-    }
+  if (menu.classList.contains("show")) {
+    bootstrap.Collapse.getOrCreateInstance(menu).hide();
+  }
 }
 
 // Setup
 footerYear.textContent = new Date().getFullYear();
 
-navLinks.forEach(function(link) {
-    navSections.push(document.querySelector(link.getAttribute("href")));
-});
-
 if (savedMode) {
-    setColorMode(savedMode);
+  setColorMode(savedMode);
 } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    setColorMode("dark");
+  setColorMode("dark");
 }
 
 // Events
-themeButton.addEventListener("click", function() {
-    if (body.getAttribute("data-bs-theme") === "light") {
-        setColorMode("dark");
-    } else {
-        setColorMode("light");
-    }
+themeButton.addEventListener("click", () => {
+  if (body.getAttribute("data-bs-theme") === "light") {
+    setColorMode("dark");
+  } else {
+    setColorMode("light");
+  }
 });
 
-backToTop.addEventListener("click", function() {
-    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0 });
 });
 
-menu.addEventListener("show.bs.collapse", function() {
-    navbar.classList.add("open");
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeMenu();
+  }
 });
 
-menu.addEventListener("hidden.bs.collapse", function() {
-    navbar.classList.remove("open");
+document.addEventListener("click", (event) => {
+  if (!navbar.contains(event.target)) {
+    closeMenu();
+  }
 });
 
-// Escape or a tap outside the navbar closes the menu
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeMenu();
-    }
-});
+navLinks.forEach((link, index) => {
+  link.addEventListener("click", () => {
+    closeMenu();
 
-document.addEventListener("click", function(event) {
-    if (!navbar.contains(event.target)) {
-        closeMenu();
-    }
-});
-
-navLinks.forEach(function(link, index) {
-    link.addEventListener("click", function() {
-        closeMenu();
-
-        lockTime = Date.now() + 800;
-        showActiveLink(index);
-        setTimeout(updatePage, 850);
-    });
+    lockTime = Date.now() + 800;
+    showActiveLink(index);
+    setTimeout(updatePage, 850);
+  });
 });
 
 window.addEventListener("scroll", updatePage);

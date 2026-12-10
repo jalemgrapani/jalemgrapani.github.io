@@ -1,5 +1,6 @@
-/* Theme: Bootstrap variables are overridden so its utilities follow the palette */
+/* Variables */
 :root {
+    --white: hsl(0, 0%, 100%);
     --ember: hsl(14, 48%, 14%);
     --ember-deep: hsl(12, 45%, 8%);
     --calamansi: hsl(42, 93%, 56%);
@@ -14,10 +15,10 @@
     --bs-body-color: hsl(18, 30%, 12%);
     --bs-secondary-color: hsl(20, 12%, 36%);
     --bs-border-color: hsl(34, 26%, 86%);
-    --bs-tertiary-bg: #fff;
+    --bs-tertiary-bg: var(--white);
     --bs-tertiary-bg-rgb: 255, 255, 255;
     --accent: hsl(14, 72%, 38%);
-    --on-accent: #fff;
+    --on-accent: var(--white);
 }
 
 [data-bs-theme="dark"] {
@@ -56,6 +57,7 @@ button:focus-visible {
     box-shadow: none;
 }
 
+/* Utilities */
 .section,
 .cta {
     padding-block: 5rem;
@@ -149,13 +151,9 @@ button:focus-visible {
     min-height: 2.75rem;
 }
 
-/* Navigation: Bootstrap's own navbar variables carry the colors */
-.navigation {
-    z-index: 3;
-}
-
+/* Navigation */
 .navbar {
-    --nav-ink: #fff;
+    --nav-ink: var(--white);
     --nav-accent: var(--calamansi);
     --bs-navbar-color: var(--nav-ink);
     --bs-navbar-hover-color: var(--nav-accent);
@@ -180,13 +178,12 @@ button:focus-visible {
     text-underline-offset: 8px;
 }
 
-/* Menu icon: three bars that turn into an X when the menu is open */
+/* Menu icon */
 .navbar-toggler {
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    padding: 0;
 }
 
 .navbar-toggler-icon {
@@ -221,29 +218,28 @@ button:focus-visible {
     top: 7px;
 }
 
-/* Open state: the middle bar fades and the outer bars cross */
+/* Open state */
 .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
     background: transparent;
 }
 
-.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before,
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
     top: 0;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
     transform: rotate(45deg);
 }
 
 .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
-    top: 0;
     transform: rotate(-45deg);
 }
 
-/* Light and dark mode switch: a sun and a moon, with a sliding thumb */
+/* Theme switch */
 .theme-switch {
-    position: relative;
-    display: inline-flex;
     padding: 0.15rem;
-    background: none;
     border: 1.5px solid var(--nav-ink);
-    border-radius: 2rem;
     color: var(--nav-ink);
 }
 
@@ -258,19 +254,13 @@ button:focus-visible {
 }
 
 .theme-switch i {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
     font-size: 0.8rem;
 }
 
 .theme-thumb {
-    position: absolute;
     top: 0.15rem;
     left: 0.15rem;
     background: var(--calamansi);
-    border-radius: 50%;
     transition: transform 0.25s;
 }
 
@@ -283,7 +273,7 @@ button:focus-visible {
     color: var(--ember-deep);
 }
 
-/* Hero: a solid color with soft glows, no background photo */
+/* Hero */
 .hero {
     --accent: var(--calamansi);
     padding: 7rem 0 4rem;
@@ -299,8 +289,8 @@ button:focus-visible {
     inset: 0;
     background-image: radial-gradient(hsla(0, 0%, 100%, 0.08) 1.2px, transparent 1.5px);
     background-size: 22px 22px;
-    -webkit-mask-image: linear-gradient(#000, transparent 85%);
-    mask-image: linear-gradient(#000, transparent 85%);
+    -webkit-mask-image: linear-gradient(hsl(0, 0%, 0%), transparent 85%);
+    mask-image: linear-gradient(hsl(0, 0%, 0%), transparent 85%);
     pointer-events: none;
 }
 
@@ -314,7 +304,7 @@ button:focus-visible {
     max-width: 30rem;
 }
 
-/* Hero photos sit in a wide rounded frame so less of each photo is cropped */
+/* Carousel */
 .hero-carousel {
     max-width: 34rem;
 }
@@ -328,7 +318,6 @@ button:focus-visible {
 
 .hero-carousel img {
     aspect-ratio: 4 / 3;
-    object-fit: cover;
 }
 
 /* Gallery */
@@ -346,17 +335,14 @@ button:focus-visible {
     grid-template-columns: repeat(auto-fill, minmax(min(16rem, 45%), 1fr));
 }
 
-/* Categories are plain words; the chosen one is underlined */
+/* Filters */
 .filter-tab {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.4rem;
     min-height: 2.75rem;
     padding: 0.5rem 0.1rem 0.35rem;
-    background: none;
     border: 0;
     border-bottom: 3px solid transparent;
     color: var(--bs-secondary-color);
+    font-size: 1.05rem;
     font-weight: 500;
     transition: border-color 0.2s, color 0.2s;
 }
@@ -371,59 +357,25 @@ button:focus-visible {
     font-weight: 700;
 }
 
-.filter-name {
-    font-size: 1.05rem;
-}
-
-/* The numbers are hidden; screen readers still hear them in each button's label */
-.count {
-    display: none;
-}
-
-/* Dish cards (built by cards.js) */
+/* Cards */
 .dish {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    height: 100%;
     padding: 0.6rem 0.6rem 1.1rem;
-    background: var(--bs-tertiary-bg);
-    border: 1px solid var(--bs-border-color);
     border-radius: 1.5rem;
-    color: inherit;
-    text-align: left;
 }
 
 .dish-photo {
-    position: relative;
-    display: block;
-    width: 100%;
-    overflow: hidden;
     aspect-ratio: 4 / 3;
     background: var(--bs-border-color);
     border-radius: 1.1rem;
 }
 
-.dish-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Shows that the photo can be opened */
 .dish-zoom {
-    position: absolute;
     right: 0.7rem;
     bottom: 0.7rem;
-    display: grid;
-    place-items: center;
     width: 2.25rem;
     height: 2.25rem;
     background: hsla(12, 45%, 8%, 0.75);
-    border-radius: 50%;
-    color: #fff;
+    color: var(--white);
     font-size: 0.9rem;
     transition: background-color 0.2s, color 0.2s;
 }
@@ -435,24 +387,16 @@ button:focus-visible {
 }
 
 .dish-name {
-    display: block;
     margin: 0.9rem 0.5rem 0.35rem;
-    font-size: 1.25rem;
     line-height: 1.3;
 }
 
 .dish-type {
-    display: inline-block;
-    margin: 0 0.5rem;
     padding: 0.1rem 0.75rem;
-    border: 1px solid var(--bs-border-color);
-    border-radius: 2rem;
-    color: var(--bs-secondary-color);
     font-size: 0.85rem;
-    font-weight: 500;
 }
 
-/* Modal (looks the same as before) */
+/* Modal */
 .modal {
     --bs-modal-zindex: 5;
     --bs-modal-bg: var(--bs-tertiary-bg);
@@ -469,18 +413,11 @@ button:focus-visible {
 }
 
 .modal-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
     gap: 0.75rem;
     padding: 1.25rem 1.5rem 1.5rem;
 }
 
-.modal-footer {
-    justify-content: space-between;
-}
-
-/* Action and footer */
+/* Action */
 .cta {
     background:
         radial-gradient(30rem 20rem at 100% 0%, hsla(42, 93%, 56%, 0.28), transparent 65%),
@@ -488,12 +425,13 @@ button:focus-visible {
         hsl(14, 70%, 36%);
 }
 
+/* Footer */
 .site-footer {
     background: var(--ember-deep);
     border-top: 4px solid var(--calamansi);
 }
 
-/* Small screens */
+/* Responsive */
 @media (max-width: 991.98px) {
     .navbar-collapse {
         --nav-ink: var(--bs-body-color);

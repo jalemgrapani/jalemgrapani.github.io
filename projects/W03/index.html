@@ -16,7 +16,7 @@
       crossorigin="anonymous"
     />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-    <!-- Custom Styles -->
+    <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
 
@@ -25,13 +25,13 @@
 
     <div class="container-fluid p-0">
       <!-- Navigation -->
-      <header class="navigation fixed-top">
+      <header class="fixed-top z-3">
         <nav id="navbar" class="navbar navbar-expand-lg" aria-label="Main">
           <div class="container position-relative">
             <a class="navbar-brand serif fs-4" href="#home">Filipino Dishes</a>
 
-            <div class="d-flex align-items-center order-lg-last ms-auto ms-lg-3 gap-2">
-              <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <div class="d-flex align-items-center order-lg-last ms-auto ms-lg-3">
+              <button class="navbar-toggler border-0 shadow-none p-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
               </button>
             </div>
@@ -43,10 +43,10 @@
                 <li class="nav-item"><a class="nav-link" href="#dishes">Dishes</a></li>
                 <li class="nav-item"><a class="nav-link" href="#footer">Contact</a></li>
                 <li class="nav-item ms-lg-2 py-2 py-lg-0">
-                  <button class="theme-switch" id="btnColor" type="button" role="switch" aria-checked="false" title="Switch to dark mode" aria-label="Dark mode">
-                    <span class="theme-thumb" aria-hidden="true"></span>
-                    <i class="bi bi-sun-fill" aria-hidden="true"></i>
-                    <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+                  <button class="theme-switch position-relative d-inline-flex rounded-pill bg-transparent" id="btnColor" type="button" role="switch" aria-checked="false" title="Switch to dark mode" aria-label="Dark mode">
+                    <span class="theme-thumb position-absolute rounded-circle" aria-hidden="true"></span>
+                    <i class="bi bi-sun-fill position-relative d-flex align-items-center justify-content-center" aria-hidden="true"></i>
+                    <i class="bi bi-moon-stars-fill position-relative d-flex align-items-center justify-content-center" aria-hidden="true"></i>
                   </button>
                 </li>
               </ul>
@@ -71,16 +71,16 @@
               </div>
 
               <div class="col-12 col-lg-6">
-                <div id="heroCarousel" class="hero-carousel carousel slide carousel-fade mx-auto" data-bs-ride="carousel" aria-label="Featured dishes">
+                <div id="heroCarousel" class="hero-carousel carousel slide carousel-fade mx-auto" data-bs-ride="carousel" data-bs-pause="false" aria-label="Featured dishes">
                   <div class="carousel-inner">
                     <div class="carousel-item active" data-bs-interval="4000">
-                      <img src="assets/img/sisig2.jpg" class="d-block w-100" alt="Sisig served on a sizzling plate" />
+                      <img src="assets/img/sisig2.jpg" class="d-block w-100 object-fit-cover" alt="Sisig served on a sizzling plate" />
                     </div>
                     <div class="carousel-item" data-bs-interval="4000">
-                      <img src="assets/img/bicolExpress1.jpg" class="d-block w-100" alt="Bicol Express" />
+                      <img src="assets/img/bicolExpress1.jpg" class="d-block w-100 object-fit-cover" alt="Bicol Express" />
                     </div>
                     <div class="carousel-item" data-bs-interval="4000">
-                      <img src="assets/img/adobo1.webp" class="d-block w-100" alt="Adobo" />
+                      <img src="assets/img/adobo1.webp" class="d-block w-100 object-fit-cover" alt="Adobo" />
                     </div>
                   </div>
                 </div>
@@ -278,7 +278,7 @@
         <i class="bi bi-arrow-up" aria-hidden="true"></i>
       </button>
 
-      <!-- Modal (same behavior as before) -->
+      <!-- Modal -->
       <div class="modal fade" id="dishModal" tabindex="-1" aria-labelledby="dishModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
           <div class="modal-content border-0 overflow-hidden">
@@ -288,12 +288,12 @@
             </div>
             <div class="modal-body p-0">
               <img class="modal-img d-block w-100 object-fit-contain" src="" alt="" id="dishModalImg" />
-              <div class="modal-info">
+              <div class="modal-info d-flex flex-column align-items-start">
                 <span class="accent-fill rounded-pill px-3 small fw-bold" id="dishModalType"></span>
                 <p class="mb-0" id="dishModalInfo"></p>
               </div>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-step rounded-pill fw-semibold d-inline-flex align-items-center gap-2 px-3" id="prevDish">
                 <i class="bi bi-chevron-left" aria-hidden="true"></i>
                 Previous
