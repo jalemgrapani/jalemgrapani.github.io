@@ -14,14 +14,6 @@ const monthNames = [
   "December",
 ];
 
-// Categories
-const categories = [
-  { name: "All", icon: "fa-border-all" },
-  { name: "Beaches and Lagoons", icon: "fa-umbrella-beach" },
-  { name: "Parks and Lakes", icon: "fa-tree" },
-  { name: "Adventure and Diving", icon: "fa-person-swimming" },
-];
-
 // Spots
 const spots = [
   {
@@ -59,6 +51,15 @@ const spots = [
     image: "assets/img/nacpan.webp",
     text: "A pristine 4-kilometer stretch of white sand for relaxing and sunbathing.",
     tip: "Stay for sunset, but bring your own food and water.",
+  },
+  {
+    name: "Las Cabanas Beach",
+    place: "El Nido",
+    category: "Beaches and Lagoons",
+    badge: "Zipline",
+    image: "assets/img/las-cabanas.jpg",
+    text: "A west-facing beach south of El Nido town with shore snorkeling and a zipline over the sea to a small island.",
+    tip: "Take a short tricycle ride from town in the late afternoon and stay for sunset.",
   },
   {
     name: "Secret Beach",
@@ -106,6 +107,15 @@ const spots = [
     tip: "Bring a camera and be ready for a short climb for the best view.",
   },
   {
+    name: "Barracuda Lake",
+    place: "Coron",
+    category: "Parks and Lakes",
+    badge: "Freediving",
+    image: "assets/img/barracuda-lake.jpg",
+    text: "A deep lake walled by limestone where fresh and salt water meet, so the water turns suddenly warmer as you go down.",
+    tip: "Expect a short climb over rocks and wooden steps from the boat to the lake.",
+  },
+  {
     name: "Twin Lagoon",
     place: "Coron",
     category: "Parks and Lakes",
@@ -122,6 +132,15 @@ const spots = [
     image: "assets/img/calauit.jpg",
     text: "A wildlife reserve where giraffes and zebras roam alongside native Palawan animals.",
     tip: "Join a guided tour early in the day, when it is cooler.",
+  },
+  {
+    name: "Maquinit Hot Spring",
+    place: "Coron",
+    category: "Parks and Lakes",
+    badge: "Hot Spring",
+    image: "assets/img/maquinit.webp",
+    text: "A rare saltwater hot spring with warm stone pools surrounded by mangroves near the sea.",
+    tip: "Go in the late afternoon after climbing Mount Tapyas and stay into the evening.",
   },
   {
     name: "Coron Bay Shipwrecks",
@@ -176,6 +195,15 @@ const spots = [
     image: "assets/img/ugong-rock.jpg",
     text: "A limestone formation with a cave to explore, a climb up and a zipline down.",
     tip: "Wear shoes with good grip and go in the morning before it gets hot.",
+  },
+  {
+    name: "Taraw Cliff",
+    place: "El Nido",
+    category: "Adventure and Diving",
+    badge: "Via Ferrata",
+    image: "assets/img/taraw-cliff.jpg",
+    text: "A guided canopy walk up the limestone cliff above El Nido town, with a hanging bridge and views of Bacuit Bay.",
+    tip: "Go early in the morning, and the guide provides the helmet and safety gear.",
   },
   {
     name: "Mount Tapyas",

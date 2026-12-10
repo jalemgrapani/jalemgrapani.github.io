@@ -32,10 +32,10 @@ function displayGrid(grid) {
   let content = "";
 
   items.forEach((spot, position) => {
-    const itemClass = hasFeature && position === 0 ? "spot-item spot-feature" : "spot-item";
+    const featureClass = hasFeature && position === 0 ? "spot-feature" : "";
 
     content += `
-      <li class="${itemClass}">
+      <li class="${featureClass}">
         <button class="spot-card position-relative d-block w-100 h-100 p-0 overflow-hidden border-0 rounded-4 text-white text-start" type="button" data-category="${category}" data-position="${position}">
           <img src="${spot.image}" class="spot-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover" alt="" loading="lazy">
           <span class="spot-badge position-absolute top-0 start-0 m-3 bg-white rounded-pill fw-semibold">${spot.badge}</span>

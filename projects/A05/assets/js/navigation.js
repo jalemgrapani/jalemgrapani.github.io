@@ -3,6 +3,7 @@ const navbar = document.getElementById("navbar");
 const menu = document.getElementById("menu");
 const navLinks = document.querySelectorAll(".navbar .nav-link");
 const backToTop = document.getElementById("backToTop");
+const footerYear = document.getElementById("footerYear");
 const navSections = [...navLinks].map((link) =>
   document.querySelector(link.getAttribute("href")),
 );
@@ -53,4 +54,5 @@ window.addEventListener("resize", setActiveLink);
 backToTop.addEventListener("click", scrollToTop);
 
 // Start
+footerYear.textContent = new Date().getFullYear();
 updatePage();
