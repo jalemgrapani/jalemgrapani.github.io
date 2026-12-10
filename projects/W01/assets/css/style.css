@@ -184,10 +184,12 @@ button:focus-visible {
 }
 
 @keyframes float {
+
     0%,
     100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-14px);
     }
@@ -289,28 +291,31 @@ button:focus-visible {
 
 /* Components */
 
+.btn-main,
+.btn-main:hover,
+.btn-gold,
+.btn-gold:hover {
+    color: var(--ink);
+}
+
 .btn-main {
     background: var(--aqua);
     border-color: var(--aqua);
-    color: var(--ink);
 }
 
 .btn-main:hover {
     background: var(--white);
     border-color: var(--white);
-    color: var(--ink);
 }
 
 .btn-gold {
     background: var(--gold);
     border-color: var(--gold);
-    color: var(--ink);
 }
 
 .btn-gold:hover {
     background: var(--gold-hover);
     border-color: var(--gold-hover);
-    color: var(--ink);
 }
 
 /* Footer */
@@ -406,6 +411,7 @@ button:focus-visible {
 }
 
 @media (max-width: 400px) {
+
     .btn-main,
     .btn-outline-light,
     .btn-gold {
