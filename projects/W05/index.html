@@ -25,63 +25,64 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <!-- Custom Styles -->
+    <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
-  
+
   <body>
     <div class="container-fluid px-0">
       <!-- Navigation -->
-      <div>
-        <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
-          <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html"
-              >League of Legends</a
+      <nav
+        id="navbar"
+        class="navbar navbar-expand-lg navbar-dark fixed-top p-0"
+      >
+        <div class="container position-relative">
+          <a class="navbar-brand fw-bold" href="index.html"
+            >League of Legends</a
+          >
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul
+              class="navbar-nav ms-auto gap-lg-2 align-items-end align-items-lg-center text-end text-lg-start"
             >
-            <button
-              class="navbar-toggler"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#navbarNav"
-              aria-controls="navbarNav"
-              aria-expanded="false"
-              aria-label="Toggle navigation"
-            >
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-              <ul
-                class="navbar-nav ms-auto gap-lg-2 align-items-end align-items-lg-center text-end text-lg-start"
-              >
-                <li class="nav-item">
-                  <a class="nav-link" href="#About">About</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#Download">Download</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#Champions">Champions</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#News">News</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#Games">Games</a>
-                </li>
-                <li class="nav-item ms-lg-2">
-                  <a
-                    class="btn btn-gold btn-sm fw-bold px-3"
-                    href="https://signup.na.leagueoflegends.com/en/signup/redownload"
-                    target="_blank"
-                    rel="noopener"
-                    >Play for Free</a
-                  >
-                </li>
-              </ul>
-            </div>
+              <li class="nav-item">
+                <a class="nav-link" href="#About">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#Download">Download</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#Champions">Champions</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#News">News</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#Games">Games</a>
+              </li>
+              <li class="nav-item ms-lg-2">
+                <a
+                  class="btn btn-gold btn-sm fw-bold px-3"
+                  href="https://signup.na.leagueoflegends.com/en/signup/redownload"
+                  target="_blank"
+                  rel="noopener"
+                  >Play for Free</a
+                >
+              </li>
+            </ul>
           </div>
-        </nav>
-      </div>
+        </div>
+      </nav>
 
       <!-- Header -->
       <div
@@ -127,7 +128,9 @@
         <div class="container">
           <div class="row g-5 align-items-start">
             <div class="col-12 col-lg-7">
-              <h2 class="section-title">What Is League of Legends?</h2>
+              <h2 class="section-title mb-3 fw-semibold">
+                What Is League of Legends?
+              </h2>
               <p class="body-text">
                 League of Legends (LoL) is a multiplayer online battle arena
                 (MOBA) game developed by Riot Games and released in 2009. It is
@@ -143,7 +146,7 @@
               </p>
             </div>
             <div class="col-12 col-lg-5">
-              <div class="facts border rounded-4">
+              <div class="facts border rounded-4 px-4 py-2">
                 <div
                   class="fact-row d-flex justify-content-between gap-3 border-bottom"
                 >
@@ -178,7 +181,7 @@
 
           <div class="row mt-5 pt-lg-4">
             <div class="col-12 col-lg-8">
-              <h2 class="section-title">How a Match Works</h2>
+              <h2 class="section-title mb-3 fw-semibold">How a Match Works</h2>
               <p class="body-text">
                 Two teams of five players battle to destroy the opposing team's
                 base, known as the Nexus. Here is how the game is laid out.
@@ -273,7 +276,9 @@
         <div class="container">
           <div class="row align-items-center g-5">
             <div class="col-12 col-lg-5">
-              <h2 class="section-title">How to Download League of Legends</h2>
+              <h2 class="section-title mb-3 fw-semibold">
+                How to Download League of Legends
+              </h2>
               <p class="body-text mb-4">
                 League of Legends is free to play. Follow these four steps to
                 get started.
@@ -314,7 +319,7 @@
         <div class="container">
           <div class="row mb-5">
             <div class="col-12 col-lg-8">
-              <h2 class="section-title">Champions</h2>
+              <h2 class="section-title mb-3 fw-semibold">Champions</h2>
               <p class="body-text mb-0">
                 Every champion has a unique role and playstyle. Here are three
                 popular picks.
@@ -334,8 +339,8 @@
                 <div
                   class="champion-body position-absolute bottom-0 start-0 w-100 p-4"
                 >
-                  <span class="champion-role">Mage</span>
-                  <h3 class="champion-name">Ahri</h3>
+                  <span class="champion-role d-inline-block">Mage</span>
+                  <h3 class="champion-name fw-bold text-white">Ahri</h3>
                   <p class="champion-title fw-semibold mb-2">
                     The Nine-Tailed Fox
                   </p>
@@ -358,8 +363,8 @@
                 <div
                   class="champion-body position-absolute bottom-0 start-0 w-100 p-4"
                 >
-                  <span class="champion-role">Assassin</span>
-                  <h3 class="champion-name">Zed</h3>
+                  <span class="champion-role d-inline-block">Assassin</span>
+                  <h3 class="champion-name fw-bold text-white">Zed</h3>
                   <p class="champion-title fw-semibold mb-2">
                     The Master of Shadows
                   </p>
@@ -382,8 +387,8 @@
                 <div
                   class="champion-body position-absolute bottom-0 start-0 w-100 p-4"
                 >
-                  <span class="champion-role">Marksman</span>
-                  <h3 class="champion-name">Jinx</h3>
+                  <span class="champion-role d-inline-block">Marksman</span>
+                  <h3 class="champion-name fw-bold text-white">Jinx</h3>
                   <p class="champion-title fw-semibold mb-2">
                     The Loose Cannon
                   </p>
@@ -411,7 +416,7 @@
         <div class="container">
           <div class="row mb-5">
             <div class="col-12 col-lg-8">
-              <h2 class="section-title">Featured News</h2>
+              <h2 class="section-title mb-3 fw-semibold">Featured News</h2>
             </div>
           </div>
 
@@ -492,7 +497,7 @@
         <div class="container">
           <div class="row mb-5">
             <div class="col-12 col-lg-8">
-              <h2 class="section-title">Our Games</h2>
+              <h2 class="section-title mb-3 fw-semibold">Our Games</h2>
               <p class="body-text mb-0">
                 Explore the games in the League universe. Select a game to visit
                 its official site.
@@ -620,122 +625,119 @@
       </div>
 
       <!-- Footer -->
-      <div class="site-footer border-top">
-        <footer>
-          <div class="container">
-            <div class="row g-4 py-5">
-              <div class="col-12 col-md-5">
+      <footer class="site-footer border-top">
+        <div class="container">
+          <div class="row g-4 py-5">
+            <div class="col-12 col-md-5">
+              <a
+                href="index.html"
+                class="footer-brand d-inline-flex align-items-center gap-3 fw-bold text-decoration-none"
+              >
+                <img
+                  src="assets/img/riotLogo.png"
+                  alt="Riot Games logo"
+                  class="footer-logo rounded-3 object-fit-cover"
+                />
+                League of Legends
+              </a>
+              <p class="footer-text">
+                Two teams of five. One Nexus. Choose from more than 160
+                champions and fight your way to victory on Summoner's Rift.
+              </p>
+              <div class="d-flex gap-2">
                 <a
-                  href="index.html"
-                  class="footer-brand d-inline-flex align-items-center gap-3 fw-bold text-decoration-none"
-                >
-                  <img
-                    src="assets/img/riotLogo.png"
-                    alt="Riot Games logo"
-                    class="footer-logo rounded-3 object-fit-cover"
-                  />
-                  League of Legends
-                </a>
-                <p class="footer-text">
-                  Two teams of five. One Nexus. Choose from more than 160
-                  champions and fight your way to victory on Summoner's Rift.
-                </p>
-                <div class="d-flex gap-2">
-                  <a
-                    class="footer-icon d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
-                    href="https://www.facebook.com/leagueoflegends"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Facebook"
-                    ><i class="fa-brands fa-facebook-f"></i
-                  ></a>
-                  <a
-                    class="footer-icon d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
-                    href="https://www.instagram.com/leagueoflegends"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Instagram"
-                    ><i class="fa-brands fa-instagram"></i
-                  ></a>
-                  <a
-                    class="footer-icon d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
-                    href="https://www.youtube.com/leagueoflegends"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="YouTube"
-                    ><i class="fa-brands fa-youtube"></i
-                  ></a>
-                </div>
-              </div>
-
-              <div class="col-6 col-md-3">
-                <h2 class="footer-title mb-3">Explore</h2>
-                <ul class="d-flex flex-column gap-2 list-unstyled mb-0">
-                  <li><a class="footer-link" href="#About">About</a></li>
-                  <li><a class="footer-link" href="#Download">Download</a></li>
-                  <li>
-                    <a class="footer-link" href="#Champions">Champions</a>
-                  </li>
-                  <li><a class="footer-link" href="#News">News</a></li>
-                  <li><a class="footer-link" href="#Games">Games</a></li>
-                </ul>
-              </div>
-
-              <div class="col-6 col-md-4">
-                <h2 class="footer-title mb-3">Our Games</h2>
-                <ul class="d-flex flex-column gap-2 list-unstyled mb-0">
-                  <li>
-                    <a
-                      class="footer-link"
-                      href="https://playvalorant.com/"
-                      target="_blank"
-                      rel="noopener"
-                      >Valorant</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      class="footer-link"
-                      href="https://teamfighttactics.leagueoflegends.com/"
-                      target="_blank"
-                      rel="noopener"
-                      >Teamfight Tactics</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      class="footer-link"
-                      href="https://wildrift.leagueoflegends.com/"
-                      target="_blank"
-                      rel="noopener"
-                      >Wild Rift</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      class="footer-link"
-                      href="https://playruneterra.com/"
-                      target="_blank"
-                      rel="noopener"
-                      >Legends of Runeterra</a
-                    >
-                  </li>
-                </ul>
+                  class="footer-icon d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+                  href="https://www.facebook.com/leagueoflegends"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Facebook"
+                  ><i class="fa-brands fa-facebook-f"></i
+                ></a>
+                <a
+                  class="footer-icon d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+                  href="https://www.instagram.com/leagueoflegends"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Instagram"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a
+                  class="footer-icon d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+                  href="https://www.youtube.com/leagueoflegends"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="YouTube"
+                  ><i class="fa-brands fa-youtube"></i
+                ></a>
               </div>
             </div>
 
-            <p class="footer-bottom py-4 mb-0 border-top text-center">
-              &copy; <span id="footerYear">2026</span> This is a fan-made,
-              non-commercial project and is not affiliated with or endorsed by
-              Riot Games, Inc. League of Legends and Riot Games are trademarks
-              or registered trademarks of Riot Games, Inc. Champion data and
-              images are provided by Riot Games' Data Dragon.
-            </p>
+            <div class="col-6 col-md-3">
+              <h2 class="footer-title mb-3">Explore</h2>
+              <ul class="d-flex flex-column gap-2 list-unstyled mb-0">
+                <li><a class="footer-link" href="#About">About</a></li>
+                <li><a class="footer-link" href="#Download">Download</a></li>
+                <li><a class="footer-link" href="#Champions">Champions</a></li>
+                <li><a class="footer-link" href="#News">News</a></li>
+                <li><a class="footer-link" href="#Games">Games</a></li>
+              </ul>
+            </div>
+
+            <div class="col-6 col-md-4">
+              <h2 class="footer-title mb-3">Our Games</h2>
+              <ul class="d-flex flex-column gap-2 list-unstyled mb-0">
+                <li>
+                  <a
+                    class="footer-link"
+                    href="https://playvalorant.com/"
+                    target="_blank"
+                    rel="noopener"
+                    >Valorant</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="footer-link"
+                    href="https://teamfighttactics.leagueoflegends.com/"
+                    target="_blank"
+                    rel="noopener"
+                    >Teamfight Tactics</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="footer-link"
+                    href="https://wildrift.leagueoflegends.com/"
+                    target="_blank"
+                    rel="noopener"
+                    >Wild Rift</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="footer-link"
+                    href="https://playruneterra.com/"
+                    target="_blank"
+                    rel="noopener"
+                    >Legends of Runeterra</a
+                  >
+                </li>
+              </ul>
+            </div>
           </div>
-        </footer>
-      </div>
+
+          <p class="footer-bottom py-4 mb-0 border-top text-center">
+            &copy; <span id="footerYear">2026</span> This is a fan-made,
+            non-commercial project and is not affiliated with or endorsed by
+            Riot Games, Inc. League of Legends and Riot Games are trademarks or
+            registered trademarks of Riot Games, Inc. Champion data and images
+            are provided by Riot Games' Data Dragon.
+          </p>
+        </div>
+      </footer>
     </div>
 
+    <!-- Scripts -->
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
@@ -744,9 +746,5 @@
     <script src="assets/js/navigation.js"></script>
     <script src="assets/js/hero-video.js"></script>
     <script src="https://www.youtube.com/iframe_api"></script>
-    <script>
-      document.getElementById("footerYear").textContent =
-        new Date().getFullYear();
-    </script>
   </body>
 </html>

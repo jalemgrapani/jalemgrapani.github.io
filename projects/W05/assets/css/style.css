@@ -110,16 +110,10 @@ a:focus-visible,
 .navbar {
     z-index: 5;
     min-height: 4.5rem;
-    padding: 0;
     background: var(--navbar);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
     box-shadow: 0 6px 24px var(--shadow);
-}
-
-.navbar .container,
-.navbar .container-fluid {
-    position: relative;
 }
 
 @supports (animation-timeline: scroll()) {
@@ -156,14 +150,6 @@ a:focus-visible,
 .navbar-nav .nav-link:focus,
 .navbar-nav .nav-link.active {
     color: var(--gold);
-}
-
-.navbar-toggler {
-    border: 0;
-}
-
-.navbar-toggler:focus {
-    box-shadow: none;
 }
 
 .navbar-toggler-icon {
@@ -222,9 +208,7 @@ a:focus-visible,
 }
 
 .section-title {
-    margin-bottom: 1rem;
     font-size: clamp(1.7rem, 3.5vw, 2.4rem);
-    font-weight: 600;
 }
 
 .body-text {
@@ -235,10 +219,6 @@ a:focus-visible,
 .facts,
 .step {
     background: var(--surface);
-}
-
-.facts {
-    padding: 0.5rem 1.5rem;
 }
 
 .fact-row {
@@ -313,6 +293,10 @@ a:focus-visible,
     font-weight: 600;
 }
 
+.champion-role {
+    font-size: 0.85rem;
+}
+
 .champion-card {
     height: 30rem;
 }
@@ -325,15 +309,9 @@ a:focus-visible,
     );
 }
 
-.champion-role {
-    display: inline-block;
-    font-size: 0.85rem;
-}
-
 .champion-name {
     margin: 0.6rem 0 0;
     font-size: 2rem;
-    font-weight: 700;
 }
 
 .champion-text {
